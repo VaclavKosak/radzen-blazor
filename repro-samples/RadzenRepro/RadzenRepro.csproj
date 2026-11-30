@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <!-- Switch with: dotnet run -p:RadzenVersion=12.2.0 -->
+    <RadzenVersion Condition="'$(RadzenVersion)' == ''">13.4.1</RadzenVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Radzen.Blazor" Version="$(RadzenVersion)" />
+  </ItemGroup>
+
+</Project>

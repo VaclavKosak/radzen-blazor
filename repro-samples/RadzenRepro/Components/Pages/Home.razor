@@ -1,0 +1,94 @@
+@page "/"
+@inject IJSRuntime JS
+
+<PageTitle>Radzen repro</PageTitle>
+
+<div class="rz-p-6" style="max-width: 980px">
+    <RadzenText TextStyle="TextStyle.H4" class="rz-mb-1">Radzen.Blazor repro</RadzenText>
+    <RadzenText TextStyle="TextStyle.Body1" class="rz-mb-6">Package version: <strong id="radzen-version">@RadzenVersion</strong> · theme: standard</RadzenText>
+
+    <section class="rz-mb-8">
+        <RadzenText TextStyle="TextStyle.H6">1 · Multiple DropDown with filtering</RadzenText>
+        <RadzenText TextStyle="TextStyle.Body2" class="rz-mb-3">
+            Tick <b>Apple</b>, type <b>ch</b> into the search box, tick <b>Cherry</b>, close. Expected label: "Apple,Cherry".
+        </RadzenText>
+        <RadzenStack Orientation="Orientation.Horizontal" Gap="2rem" Wrap="FlexWrap.Wrap">
+            <RadzenStack Gap="0.25rem">
+                <RadzenText TextStyle="TextStyle.Caption">Label mode</RadzenText>
+                <RadzenDropDown @bind-Value="@labelValues" Data="@fruits" TextProperty="Text" ValueProperty="Value"
+                                Multiple="true" AllowFiltering="true" AllowClear="true"
+                                FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive"
+                                Placeholder="All" Style="width: 240px" id="multi-label" />
+                <span id="multi-label-bound">Bound value: [@string.Join(", ", labelValues)]</span>
+            </RadzenStack>
+            <RadzenStack Gap="0.25rem">
+                <RadzenText TextStyle="TextStyle.Caption">Chips mode</RadzenText>
+                <RadzenDropDown @bind-Value="@chipValues" Data="@fruits" TextProperty="Text" ValueProperty="Value"
+                                Multiple="true" AllowFiltering="true" AllowClear="true" Chips="true"
+                                FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive"
+                                Placeholder="All" Style="width: 240px" id="multi-chips" />
+                <span id="multi-chips-bound">Bound value: [@string.Join(", ", chipValues)]</span>
+            </RadzenStack>
+            <RadzenStack Gap="0.25rem">
+                <RadzenText TextStyle="TextStyle.Caption">Label mode, Data = fruits.Where(…) (new sequence every render)</RadzenText>
+                <RadzenDropDown @bind-Value="@queryValues" Data="@fruits.Where(f => f.Value != null)" TextProperty="Text" ValueProperty="Value"
+                                Multiple="true" AllowFiltering="true" AllowClear="true"
+                                FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive"
+                                Placeholder="All" Style="width: 240px" id="multi-query" />
+                <span id="multi-query-bound">Bound value: [@string.Join(", ", queryValues)]</span>
+            </RadzenStack>
+        </RadzenStack>
+    </section>
+
+    <section class="rz-mb-8">
+        <RadzenText TextStyle="TextStyle.H6">2 · RadzenNumeric aria-label through InputAttributes</RadzenText>
+        <RadzenNumeric TValue="int?" InputAttributes="@hourAttributes" Style="width: 120px" id="numeric-aria" />
+        <RadzenButton Text="Show rendered input" Size="ButtonSize.Small" Variant="Variant.Outlined" class="rz-ml-3" Click="@ShowNumericInputAsync" id="show-numeric" />
+        <pre id="numeric-html" class="rz-mt-2" style="white-space: pre-wrap; font-size: 12px">@numericHtml</pre>
+    </section>
+
+    <section class="rz-mb-8">
+        <RadzenText TextStyle="TextStyle.H6">3 · Floated RadzenFormField label contrast</RadzenText>
+        <RadzenFormField Text="Customer name" Style="width: 280px" id="floated-field">
+            <RadzenTextBox @bind-Value="@customerName" />
+        </RadzenFormField>
+        <RadzenButton Text="Measure label contrast" Size="ButtonSize.Small" Variant="Variant.Outlined" class="rz-ml-3" Click="@MeasureLabelAsync" id="measure-label" />
+        <div id="label-contrast" class="rz-mt-2">@labelContrast</div>
+    </section>
+
+    <section class="rz-mb-8">
+        <RadzenText TextStyle="TextStyle.H6">4 · DataGrid filter icon contrast</RadzenText>
+        <RadzenDataGrid Data="@fruits" TItem="Fruit" AllowFiltering="true" FilterMode="FilterMode.Advanced" Style="width: 420px" id="filter-grid">
+            <Columns>
+                <RadzenDataGridColumn TItem="Fruit" Property="Text" Title="Fruit" />
+                <RadzenDataGridColumn TItem="Fruit" Property="Value" Title="Code" />
+            </Columns>
+        </RadzenDataGrid>
+        <RadzenButton Text="Measure filter icon contrast" Size="ButtonSize.Small" Variant="Variant.Outlined" class="rz-mt-2" Click="@MeasureFilterIconAsync" id="measure-icon" />
+        <div id="icon-contrast" class="rz-mt-2">@iconContrast</div>
+    </section>
+</div>
+
+@code {
+    record Fruit(string Text, string Value);
+
+    static readonly string RadzenVersion = typeof(RadzenButton).Assembly
+        .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
+        .OfType<System.Reflection.AssemblyInformationalVersionAttribute>().FirstOrDefault()?.InformationalVersion.Split('+')[0] ?? "?";
+
+    readonly Fruit[] fruits = [new("Apple", "apple"), new("Banana", "banana"), new("Cherry", "cherry"), new("Grape", "grape"), new("Mango", "mango"), new("Pear", "pear")];
+    IEnumerable<string> labelValues = [];
+    IEnumerable<string> chipValues = [];
+    IEnumerable<string> queryValues = [];
+
+    readonly Dictionary<string, object> hourAttributes = new() { ["aria-label"] = "Hour", ["data-probe"] = "x" };
+    string? numericHtml;
+
+    string customerName = "John";
+    string? labelContrast;
+    string? iconContrast;
+
+    async Task ShowNumericInputAsync() => numericHtml = await JS.InvokeAsync<string>("reproOuterHtml", "#numeric-aria input");
+    async Task MeasureLabelAsync() => labelContrast = "Floated label: " + await JS.InvokeAsync<string>("reproContrast", "#floated-field .rz-form-field-label") + " (WCAG 1.4.3 needs 4.5:1)";
+    async Task MeasureFilterIconAsync() => iconContrast = "Filter icon: " + await JS.InvokeAsync<string>("reproContrast", "#filter-grid .rz-grid-filter-icon") + " (WCAG 1.4.11 needs 3:1)";
+}
