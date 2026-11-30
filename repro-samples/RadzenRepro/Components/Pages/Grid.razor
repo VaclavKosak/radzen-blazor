@@ -1,0 +1,211 @@
+@page "/grid"
+@using System.Globalization
+@using System.Linq.Dynamic.Core
+@rendermode InteractiveServer
+
+<PageTitle>DataGrid repro</PageTitle>
+
+<style>
+    .export-table { border-collapse: collapse; font-size: 0.875rem; }
+    .export-table th, .export-table td { border: 1px solid var(--rz-base-300); padding: 0.25rem 0.75rem; text-align: left; }
+    .export-table td.text { background: #fde8e8; color: #8a1c1c; font-weight: 600; }
+</style>
+
+<RadzenStack Gap="0.5rem" class="rz-p-4">
+    <RadzenText TextStyle="TextStyle.H5">DataGrid with LoadData (query.Where(args.Filter) on the server), culture @CultureInfo.CurrentCulture.Name</RadzenText>
+    <RadzenStack Orientation="Orientation.Horizontal" Gap="0.5rem" AlignItems="AlignItems.Center">
+        <RadzenButton id="reload" Text="Reload" Click="@(() => grid.Reload())" Size="ButtonSize.Small" />
+        <RadzenButton id="add-row" Text="Add row" Click="@InsertRow" Size="ButtonSize.Small" />
+        <RadzenButton id="reset" Text="Reset grid" Click="@ResetGrid" Size="ButtonSize.Small" />
+        <RadzenButton id="export" Text="Inspect export" Click="@InspectExport" Size="ButtonSize.Small" />
+        <RadzenText id="edit-state" TextStyle="TextStyle.Body2">IsValid: @(grid?.IsValid) · Inserted row in edit mode: @(inserted is null ? "-" : grid.IsRowInEditMode(inserted).ToString())</RadzenText>
+        <RadzenText id="status" TextStyle="TextStyle.Body2">Count: @count · Skip: @lastSkip · Loads: @loads</RadzenText>
+    </RadzenStack>
+
+    @if (exportRows is not null)
+    {
+        <table id="export-table" class="export-table">
+            <thead><tr><th>Column</th><th>FormatString</th><th>Fruit 1 in Excel</th><th>Fruit 2 in Excel</th></tr></thead>
+            <tbody>
+                @foreach (var r in exportRows)
+                {
+                    <tr><td>@r.Column</td><td>@r.Format</td><td class="@(r.First.StartsWith("String") ? "text" : "")">@r.First</td><td class="@(r.Second.StartsWith("String") ? "text" : "")">@r.Second</td></tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <RadzenDataGrid @ref="grid" id="fruit-grid" TItem="Fruit" Data="@rows" Count="@count" LoadData="@LoadData"
+                    AllowPaging="true" AllowSorting="true" AllowFiltering="true" AllowColumnResize="true"
+                    FilterMode="@filterMode" FilterCaseSensitivity="FilterCaseSensitivity.CaseInsensitive"
+                    PageSize="25" PageNumbersCount="5" ShowPagingSummary="true"
+                    SelectionMode="DataGridSelectionMode.Single" @bind-Value="@selected"
+                    EditMode="DataGridEditMode.Single" RowUpdate="@OnRowUpdate" RowCreate="@OnRowCreate"
+                    IsLoading="@isLoading" Style="@(exportRows is null ? "height: 520px" : "height: 300px")">
+        <Columns>
+            <RadzenDataGridColumn TItem="Fruit" Property="Id" Title="Id" Width="70px" Frozen="true" />
+            <RadzenDataGridColumn TItem="Fruit" Property="Name" Title="Name" Width="160px" Frozen="true" FilterValue="@InitialName">
+                <EditTemplate Context="f"><RadzenTextBox @bind-Value="f.Name" Name="Name" Style="width:100%" /><RadzenRequiredValidator Component="Name" Text="Required" /></EditTemplate>
+            </RadzenDataGridColumn>
+            <RadzenDataGridColumn TItem="Fruit" Property="Code" Title="Code" Width="140px" />
+            <RadzenDataGridColumn TItem="Fruit" Property="Quantity" Title="Quantity" Width="120px">
+                <EditTemplate Context="f"><RadzenNumeric @bind-Value="f.Quantity" Name="Quantity" Style="width:100%" /></EditTemplate>
+            </RadzenDataGridColumn>
+            <RadzenDataGridColumn TItem="Fruit" Property="Rating" Title="Rating" Width="110px" />
+            <RadzenDataGridColumn TItem="Fruit" Property="Price" Title="Price" Width="130px" FormatString="{0:N2}">
+                <EditTemplate Context="f"><RadzenNumeric @bind-Value="f.Price" Name="Price" Format="N2" Style="width:100%" /></EditTemplate>
+            </RadzenDataGridColumn>
+            <RadzenDataGridColumn TItem="Fruit" Property="Harvested" Title="Harvested" Width="200px" FormatString="{0:d}" />
+            <RadzenDataGridColumn TItem="Fruit" Property="Shipped" Title="Shipped" Width="200px" FormatString="{0:g}" />
+            <RadzenDataGridColumn TItem="Fruit" Property="Organic" Title="Organic" Width="110px" />
+            <RadzenDataGridColumn TItem="Fruit" Property="Weight" Title="Weight" Width="130px" FormatString="{0:N2} kg" />
+            <RadzenDataGridColumn TItem="Fruit" Property="BestBefore" Title="Best before" Width="180px" />
+            <RadzenDataGridColumn TItem="Fruit" Property="Kind" Title="Kind" Width="150px" />
+            <RadzenDataGridColumn TItem="Fruit" Context="f" Title="Actions" Width="160px" Sortable="false" Filterable="false">
+                <Template><RadzenButton Icon="edit" Size="ButtonSize.ExtraSmall" Click="@(() => grid.EditRow(f))" class="edit-btn" /></Template>
+                <EditTemplate>
+                    <RadzenButton Icon="check" Size="ButtonSize.ExtraSmall" Click="@(() => grid.UpdateRow(f))" class="save-btn" />
+                    <RadzenButton Icon="close" Size="ButtonSize.ExtraSmall" ButtonStyle="ButtonStyle.Light" Click="@(() => { grid.CancelEditRow(f); })" class="cancel-btn" />
+                </EditTemplate>
+            </RadzenDataGridColumn>
+        </Columns>
+    </RadzenDataGrid>
+
+    <pre id="last-args" style="white-space:pre-wrap">Filter: @lastFilter
+OrderBy: @lastOrderBy
+Skip/Top: @lastSkip/@lastTop
+Error: @lastError
+Selected: @selected?.FirstOrDefault()?.Name
+Export: @exportInfo</pre>
+</RadzenStack>
+
+@code {
+    public enum FruitKind { Berry, Citrus, Stone, Pome, Tropical }
+
+    public sealed class Fruit
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = "";
+        public string Code { get; set; } = "";
+        public int Quantity { get; set; }
+        public int? Rating { get; set; }
+        public decimal Price { get; set; }
+        public DateTime Harvested { get; set; }
+        public DateTime? Shipped { get; set; }
+        public bool Organic { get; set; }
+        public FruitKind Kind { get; set; }
+        public decimal? Weight { get; set; }
+        public DateOnly? BestBefore { get; set; }
+    }
+
+    static readonly string[] names =
+    [
+        "Apple", "Banana", "Cherry", "Grape", "Mango", "Pear", "Šípek", "Čerešňa", "Žlutá švestka", "Ořech",
+        "Kiwi", "Lemon", "Lime", "Plum", "Peach", "Apricot", "Fig", "Date", "Papaya", "Melon",
+    ];
+
+    static readonly List<Fruit> store = Enumerable.Range(1, 60).Select(i => new Fruit
+    {
+        Id = i,
+        Name = names[(i - 1) % names.Length] + (i > names.Length ? $" {(i - 1) / names.Length + 1}" : ""),
+        Code = i switch { 9 => "a = b", 10 => "DateTime(1)", 3 => "A&B", 4 => "O'Neil", 5 => "50%", 6 => "a\"b", 7 => "back\\slash", 8 => "x_y", _ => $"F-{i:000}" },
+        Quantity = i * 7 % 50,
+        Rating = i % 4 == 0 ? null : i % 5,
+        Price = Math.Round(i * 1.37m, 2),
+        Harvested = new DateTime(2026, 1, 1).AddDays(i * 3),
+        Shipped = i % 3 == 0 ? null : new DateTime(2026, 1, 1, 8, 30, 0).AddDays(i * 3 + 2).AddHours(i % 12),
+        Organic = i % 2 == 0,
+        Kind = (FruitKind)(i % 5),
+        Weight = i % 2 == 1 ? null : i * 0.25m,
+        BestBefore = i % 2 == 1 ? null : new DateOnly(2026, 3, 1).AddDays(i),
+    }).ToList();
+
+    RadzenDataGrid<Fruit> grid = null!;
+    IEnumerable<Fruit>? rows;
+    IList<Fruit>? selected;
+    int count, loads;
+    bool isLoading;
+    FilterMode filterMode = FilterMode.Simple;
+    string? lastFilter, lastOrderBy, lastError;
+    int? lastSkip, lastTop;
+    Fruit? inserted;
+
+    [SupplyParameterFromQuery(Name = "mode")] public string? Mode { get; set; }
+    [SupplyParameterFromQuery(Name = "initial")] public string? InitialName { get; set; }
+    string? exportInfo;
+    List<(string Column, string Format, string First, string Second)>? exportRows;
+
+    async Task InspectExport()
+    {
+        var workbook = await grid.ToWorkbookAsync();
+        var sheet = workbook.Sheets[0]; var cells = sheet.Cells; var columns = sheet.ColumnCount;
+        var header = Enumerable.Range(0, columns).Select(c => cells[0, c].GetDisplayText()).ToList();
+        string Describe(int row) => string.Join(" ; ", Enumerable.Range(0, columns)
+            .Where(c => header[c] is "Price" or "Harvested" or "Shipped" or "Weight" or "Best before")
+            .Select(c => $"{header[c]}={cells[row, c].ValueType}:{cells[row, c].Data.Value}"));
+        exportInfo = "row Id=1 -> " + Describe(1) + "\nrow Id=2 -> " + Describe(2);
+        string Cell(int row, int c) => cells[row, c].ValueType + (cells[row, c].Data.Value is { } v ? " \"" + cells[row, c].GetDisplayText() + "\"" : "");
+        var formats = grid.ColumnsCollection.ToDictionary(c => c.Title ?? "", c => c.FormatString ?? "");
+        exportRows = Enumerable.Range(0, columns)
+            .Where(c => header[c] is "Price" or "Harvested" or "Shipped" or "Weight" or "Best before")
+            .Select(c => (header[c]!, formats.GetValueOrDefault(header[c] ?? "") ?? "", Cell(1, c), Cell(2, c)))
+            .ToList();
+    }
+
+    protected override void OnInitialized()
+    {
+        filterMode = Mode switch
+        {
+            "advanced" => FilterMode.Advanced,
+            "menu" => FilterMode.SimpleWithMenu,
+            "checkbox" => FilterMode.CheckBoxList,
+            _ => FilterMode.Simple,
+        };
+    }
+
+    async Task LoadData(LoadDataArgs args)
+    {
+        isLoading = true;
+        loads++;
+        lastFilter = args.Filter;
+        lastOrderBy = args.OrderBy;
+        lastSkip = args.Skip;
+        lastTop = args.Top;
+        lastError = null;
+        await Task.Delay(50);
+        try
+        {
+            var query = store.AsQueryable();
+            if (!string.IsNullOrEmpty(args.Filter))
+                query = query.Where(args.Filter);
+            count = query.Count();
+            if (!string.IsNullOrEmpty(args.OrderBy))
+                query = query.OrderBy(args.OrderBy);
+            if (args.Skip.HasValue) query = query.Skip(args.Skip.Value);
+            if (args.Top.HasValue) query = query.Take(args.Top.Value);
+            rows = query.ToList();
+        }
+        catch (Exception ex)
+        {
+            lastError = ex.GetType().Name + ": " + ex.Message;
+            rows = [];
+            count = 0;
+        }
+        isLoading = false;
+    }
+
+    async Task InsertRow()
+    {
+        inserted = new Fruit { Id = store.Max(f => f.Id) + 1, Harvested = DateTime.Today };
+        await grid.InsertRow(inserted);
+    }
+
+    void OnRowCreate(Fruit f) => store.Add(f);
+    void OnRowUpdate(Fruit f) { }
+
+    async Task ResetGrid()
+    {
+        grid.Reset(true);
+        await grid.Reload();
+    }
+}

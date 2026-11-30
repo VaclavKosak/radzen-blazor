@@ -20,6 +20,12 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 
+var supportedCultures = new[] { "cs-CZ", "en-US" };
+app.UseRequestLocalization(options => options
+    .SetDefaultCulture("cs-CZ")
+    .AddSupportedCultures(supportedCultures)
+    .AddSupportedUICultures(supportedCultures));
+
 app.UseAntiforgery();
 
 app.MapStaticAssets();
