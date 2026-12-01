@@ -231,6 +231,90 @@ namespace Radzen.Blazor.Tests
         }
 
         [Fact]
+        public void ItemIndex_FollowsInPlaceReplacement_OnParentRenderWithoutReload()
+        {
+            using var ctx = CreateChartContext();
+
+            var data = new List<Point> { new("a", 1), new("b", 2), new("c", 3) };
+            var fills = new[] { "red", "green", "blue" };
+
+            void Render(IRenderedComponent<RadzenChart> chart) => chart.SetParametersAndRender(p => p
+                .AddChildContent<RadzenPieSeries<Point>>(s => s
+                    .Add(x => x.CategoryProperty, nameof(Point.Name))
+                    .Add(x => x.ValueProperty, nameof(Point.Value))
+                    .Add(x => x.Fills, fills)
+                    .Add(x => x.Data, data)));
+
+            var chart = ctx.RenderComponent<RadzenChart>();
+            Render(chart);
+
+            // Same list instance and count: only a parent render tells the series about it, as on master.
+            data[1] = new("x", 5);
+            data[2] = new("y", 6);
+            Render(chart);
+
+            var series = chart.FindComponent<RadzenPieSeries<Point>>().Instance;
+            Assert.Equal(1, series.ItemIndex(new("x", 5)));
+            Assert.Equal(2, series.ItemIndex(new("y", 6)));
+            Assert.Contains("fill: green", chart.Markup);
+            Assert.Contains("fill: blue", chart.Markup);
+        }
+
+        [Fact]
+        public void ItemIndex_IsLive_EvenWithoutAnyRender()
+        {
+            using var ctx = CreateChartContext();
+
+            var data = new List<Point> { new("a", 1), new("b", 2), new("c", 3) };
+
+            var chart = ctx.RenderComponent<RadzenChart>(p => p
+                .AddChildContent<RadzenLineSeries<Point>>(s => s
+                    .Add(x => x.ValueProperty, nameof(Point.Value))
+                    .Add(x => x.Data, data)));
+
+            var series = chart.FindComponent<RadzenLineSeries<Point>>().Instance;
+            Assert.Equal(1, series.ItemIndex(new("b", 2)));
+
+            (data[0], data[1]) = (data[1], data[0]);
+
+            Assert.Equal(0, series.ItemIndex(new("b", 2)));
+            Assert.Equal(1, series.ItemIndex(new("a", 1)));
+        }
+
+        // IEquatable<T> without overriding GetHashCode: EqualityComparer<T>.Default compares with IEquatable but
+        // hashes by reference, so only IndexOf finds equal instances.
+        sealed class EquatableOnly : IEquatable<EquatableOnly>
+        {
+            public EquatableOnly(int key) => Key = key;
+            public int Key { get; }
+            public bool Equals(EquatableOnly other) => other != null && other.Key == Key;
+        }
+
+        [Fact]
+        public void FirstIndexMap_UsesIndexOf_ForIEquatableWithoutGetHashCode()
+        {
+            var list = new List<EquatableOnly> { new(1), new(2), new(1) };
+
+            AssertSameAsIndexOf(list, new[] { new EquatableOnly(1), new EquatableOnly(2), new EquatableOnly(3) });
+        }
+
+        [Fact]
+        public void FirstIndexMap_UsesTheWrappedIndexOf_ForCollectionOverAnotherList()
+        {
+            var wrapped = new Collection<object>(new LastIndexList<object>(new object[] { "a", "b", "a" }));
+
+            AssertSameAsIndexOf(wrapped, new object[] { "a", "b", "c" });
+        }
+
+        [Fact]
+        public void FirstIndexMap_MatchesIndexOf_ForValueTypes()
+        {
+            AssertSameAsIndexOf(new List<int> { 5, 3, 5, 7 }, new[] { 5, 3, 7, 9 });
+            AssertSameAsIndexOf(new List<int?> { null, 3, null, 7 }, new int?[] { null, 3, 7, 9 });
+            AssertSameAsIndexOf(new List<double> { double.NaN, 0.0, -0.0, 1 }, new[] { double.NaN, 0.0, -0.0, 1, 2 });
+        }
+
+        [Fact]
         public void Category_WithStringCategories_IsTheIndexInTheMergedScale()
         {
             using var ctx = CreateChartContext();

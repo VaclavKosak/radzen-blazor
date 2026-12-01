@@ -28,17 +28,21 @@ namespace Radzen.Blazor
         /// </summary>
         internal int IndexOf(object? value)
         {
-            if (data == null)
+            var categories = data;
+
+            if (categories == null)
             {
                 return -1;
             }
 
-            if (dataIndexes == null || !dataIndexes.IsFor(data))
+            var indexes = dataIndexes;
+
+            if (indexes == null || !indexes.IsFor(categories))
             {
-                dataIndexes = new FirstIndexMap<object>(data);
+                dataIndexes = indexes = new FirstIndexMap<object>(categories);
             }
 
-            return dataIndexes.IndexOf(value!);
+            return indexes.IndexOf(value!);
         }
 
         /// <summary>
@@ -113,11 +117,21 @@ namespace Radzen.Blazor
 
         static bool HashReliably(IList<object> values)
         {
+            Type? checkedType = null;
+
             foreach (var value in values)
             {
-                if (value != null && !SelectionEquality.HashesReliably(value.GetType()))
+                var type = value?.GetType();
+
+                // Categories are usually all of one type, so check each type once.
+                if (type != null && type != checkedType)
                 {
-                    return false;
+                    if (!SelectionEquality.HashesReliably(type))
+                    {
+                        return false;
+                    }
+
+                    checkedType = type;
                 }
             }
 

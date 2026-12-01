@@ -194,18 +194,35 @@ namespace Radzen.Blazor
 
         /// <summary>
         /// Same result as <c>Items.IndexOf(item)</c>. Rendering, data labels and tooltips ask this for every point,
-        /// so the lookup table is kept until <see cref="Items"/> is replaced, changes size or the chart reloads.
+        /// so the lookup table is kept between calls and rebuilt when the parameters are set again, when
+        /// <see cref="Items"/> is replaced or changes size, and when the chart reloads. A hit is checked against
+        /// <see cref="Items"/>, so items changed in place without any of that fall back to IndexOf.
         /// </summary>
         internal int ItemIndex(TItem item)
         {
+            var items = Items;
             var indexes = itemIndexes;
 
-            if (indexes == null || !indexes.IsFor(Items))
+            if (indexes == null || !indexes.IsFor(items))
             {
-                itemIndexes = indexes = new FirstIndexMap<TItem>(Items);
+                itemIndexes = indexes = new FirstIndexMap<TItem>(items);
             }
 
-            return indexes.IndexOf(item);
+            var index = indexes.IndexOf(item);
+
+            if (index >= 0 && EqualityComparer<TItem>.Default.Equals(items[index], item))
+            {
+                return index;
+            }
+
+            var current = items.IndexOf(item);
+
+            if (current != index)
+            {
+                itemIndexes = null;
+            }
+
+            return current;
         }
 
         /// <summary>
@@ -1407,8 +1424,10 @@ namespace Radzen.Blazor
             {
                 categoryPropertyCache = null;
                 dataCache = null;
-                itemIndexes = null;
             }
+
+            // A parent render may pass the same list with items replaced in place, which IndexOf always saw.
+            itemIndexes = null;
 
             if (Data != null && Data.Count() != Items.Count)
             {
