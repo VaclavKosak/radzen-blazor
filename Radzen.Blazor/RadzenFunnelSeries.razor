@@ -27,7 +27,7 @@
                 @for (var i = 0; i < count; i++)
                 {
                     var data = orderedItems[i];
-                    var index = Items.IndexOf(data);
+                    var index = ItemIndex(data);
                     var d = GetSegmentPath(i, count, maxValue, orderedItems);
                     var fill = PickColor(index, Fills);
                     var stroke = PickColor(index, Strokes);

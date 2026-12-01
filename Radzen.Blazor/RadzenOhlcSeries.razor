@@ -60,7 +60,7 @@
                 // Close tick (right side)
                 var closePath = $"M {cx.ToInvariantString()} {closeY.ToInvariantString()} L {(cx + tickWidth).ToInvariantString()} {closeY.ToInvariantString()}";
 
-                var index = Items.IndexOf(data);
+                var index = ItemIndex(data);
                 <Path @key="@($"hl-{index}")" D="@verticalPath" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="none" Style="@style" />
                 <Path @key="@($"o-{index}")" D="@openPath" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="none" Style="@style" />
                 <Path @key="@($"c-{index}")" D="@closePath" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="none" Style="@style" />

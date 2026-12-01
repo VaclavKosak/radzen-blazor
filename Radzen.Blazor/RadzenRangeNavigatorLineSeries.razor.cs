@@ -157,29 +157,11 @@ namespace Radzen.Blazor
             }
 
             Func<TItem, object> categoryGetter = string.IsNullOrEmpty(CategoryProperty) ? (item) => string.Empty : PropertyAccess.Getter<TItem, object>(CategoryProperty);
-            var data = Items.Select(categoryGetter).ToList();
+            IList<object> data = Items.Select(categoryGetter).ToList();
 
             if (scale is OrdinalScale ordinal && ordinal.Data != null)
             {
-                var categories = new FirstIndexMap<object>(data);
-
-                foreach (var item in ordinal.Data)
-                {
-                    if (!categories.Contains(item))
-                    {
-                        categories.Add(item, 0);
-
-                        var index = ordinal.IndexOf(item);
-                        if (index <= data.Count)
-                        {
-                            data.Insert(index, item);
-                        }
-                        else
-                        {
-                            data.Add(item);
-                        }
-                    }
-                }
+                data = OrdinalScale.MergeCategories(data, ordinal.Data);
             }
 
             return new OrdinalScale

@@ -179,7 +179,7 @@ namespace Radzen.Blazor
             {
                 if (String.IsNullOrEmpty(CategoryProperty))
                 {
-                    return ItemIndex();
+                    return (item) => ItemIndex(item);
                 }
 
                 var ordinalCategory = PropertyAccess.Getter<TItem, object>(CategoryProperty);
@@ -187,17 +187,25 @@ namespace Radzen.Blazor
                 return (item) => ordinal.IndexOf(ordinalCategory(item));
             }
 
-            return ItemIndex();
+            return (item) => ItemIndex(item);
         }
 
-        // Same result as Items.IndexOf(item), but the lookup table is built once per accessor, so mapping
-        // every item to its position is O(n) instead of O(n²).
-        Func<TItem, double> ItemIndex()
-        {
-            var items = Items;
-            FirstIndexMap<TItem>? indexes = null;
+        FirstIndexMap<TItem>? itemIndexes;
 
-            return (item) => (indexes ??= new FirstIndexMap<TItem>(items)).IndexOf(item);
+        /// <summary>
+        /// Same result as <c>Items.IndexOf(item)</c>. Rendering, data labels and tooltips ask this for every point,
+        /// so the lookup table is kept until <see cref="Items"/> is replaced, changes size or the chart reloads.
+        /// </summary>
+        internal int ItemIndex(TItem item)
+        {
+            var indexes = itemIndexes;
+
+            if (indexes == null || !indexes.IsFor(Items))
+            {
+                itemIndexes = indexes = new FirstIndexMap<TItem>(Items);
+            }
+
+            return indexes.IndexOf(item);
         }
 
         /// <summary>
@@ -636,6 +644,7 @@ namespace Radzen.Blazor
         void IChartSeriesDataCache.Invalidate()
         {
             dataCache = null;
+            itemIndexes = null;
         }
 
         ScaleRange CategoryRange(ScaleBase scale)
@@ -1254,25 +1263,7 @@ namespace Radzen.Blazor
 
             if (scale is OrdinalScale ordinal && ordinal.Data != null)
             {
-                var categories = new FirstIndexMap<object>(data);
-
-                foreach (var item in ordinal.Data)
-                {
-                    if (!categories.Contains(item))
-                    {
-                        categories.Add(item, 0);
-
-                        var index = ordinal.IndexOf(item);
-                        if (index <= data.Count)
-                        {
-                            data.Insert(index, item);
-                        }
-                        else
-                        {
-                            data.Add(item);
-                        }
-                    }
-                }
+                data = OrdinalScale.MergeCategories(data, ordinal.Data);
             }
 
             return new OrdinalScale
@@ -1416,6 +1407,7 @@ namespace Radzen.Blazor
             {
                 categoryPropertyCache = null;
                 dataCache = null;
+                itemIndexes = null;
             }
 
             if (Data != null && Data.Count() != Items.Count)

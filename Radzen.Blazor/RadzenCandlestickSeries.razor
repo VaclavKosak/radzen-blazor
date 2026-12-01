@@ -68,8 +68,8 @@
                 // Body (open-close rectangle)
                 var bodyPath = $"M {x1.ToInvariantString()} {bodyTop.ToInvariantString()} L {(x1 + candleWidth).ToInvariantString()} {bodyTop.ToInvariantString()} L {(x1 + candleWidth).ToInvariantString()} {(bodyTop + bodyHeight).ToInvariantString()} L {x1.ToInvariantString()} {(bodyTop + bodyHeight).ToInvariantString()} Z";
 
-                <Path @key="@($"wick-{Items.IndexOf(data)}")" D="@wickPath" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="none" Style="@style" />
-                <Path @key="@($"body-{Items.IndexOf(data)}")" D="@bodyPath" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="@fill" Style="@style" />
+                <Path @key="@($"wick-{ItemIndex(data)}")" D="@wickPath" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="none" Style="@style" />
+                <Path @key="@($"body-{ItemIndex(data)}")" D="@bodyPath" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="@fill" Style="@style" />
             }
         </g>;
     }

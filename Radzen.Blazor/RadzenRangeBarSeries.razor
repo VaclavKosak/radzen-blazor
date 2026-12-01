@@ -55,8 +55,8 @@
                 var rs = r.ToInvariantString();
                 var path = $"M {left.ToInvariantString()} {cy.ToInvariantString()} L {(left + barWidth - r).ToInvariantString()} {cy.ToInvariantString()} A {rs} {rs} 0 0 1 {(left + barWidth).ToInvariantString()} {(cy + r).ToInvariantString()} L {(left + barWidth).ToInvariantString()} {(cy + height - r).ToInvariantString()} A {rs} {rs} 0 0 1 {(left + barWidth - r).ToInvariantString()} {(cy + height).ToInvariantString()} L {left.ToInvariantString()} {(cy + height).ToInvariantString()} Z";
 
-                var fill = PickColor(Items.IndexOf(data), Fills, Fill);
-                var stroke = PickColor(Items.IndexOf(data), Strokes, Stroke);
+                var fill = PickColor(ItemIndex(data), Fills, Fill);
+                var stroke = PickColor(ItemIndex(data), Strokes, Stroke);
                 var fillRef = gradient ? grad.Url(fill ?? "var(--rz-series-color)", 1) : (FillMode == FillMode.None ? "none" : fill);
 
                 <Path @key="@path" D="@path" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="@fillRef" LineType="@LineType" Style="@style" />

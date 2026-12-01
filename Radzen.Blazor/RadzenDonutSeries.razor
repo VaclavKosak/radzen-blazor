@@ -62,7 +62,7 @@
                         var midAngle = startAngle - sweepAngle / 2;
                         startAngle = endAngle;
 
-                        var index = Items.IndexOf(data);
+                        var index = ItemIndex(data);
                         var exploded = ExplodeOffset > 0 && IsExploded(data);
                         var arcClassName = SeriesItemClass(index) + (exploded ? " rz-state-exploded" : "");
                         var fill = PickColor(index, Fills);

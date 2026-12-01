@@ -78,7 +78,7 @@
                 // Median line
                 var medianPath = $"M {x1.ToInvariantString()} {medY.ToInvariantString()} L {(x1 + boxWidth).ToInvariantString()} {medY.ToInvariantString()}";
 
-                var index = Items.IndexOf(data);
+                var index = ItemIndex(data);
 
                 <Path @key="@($"whisker-{index}")" D="@whiskerPath" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="none" Style="@style" />
                 <Path @key="@($"upper-cap-{index}")" D="@upperCapPath" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="none" Style="@style" />

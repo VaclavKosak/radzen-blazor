@@ -57,8 +57,8 @@
 
                 var path = $"M {cx.ToInvariantString()} {(top + r).ToInvariantString()} A {r.ToInvariantString()} {r.ToInvariantString()} 0 0 1 {(cx + r).ToInvariantString()} {top.ToInvariantString()} L {(cx + width - r).ToInvariantString()} {top.ToInvariantString()} A {r.ToInvariantString()} {r.ToInvariantString()} 0 0 1 {(cx + width).ToInvariantString()} {(top + r).ToInvariantString()} L {(cx + width).ToInvariantString()} {(top + height - r).ToInvariantString()} A {r.ToInvariantString()} {r.ToInvariantString()} 0 0 1 {(cx + width - r).ToInvariantString()} {(top + height).ToInvariantString()} L {(cx + r).ToInvariantString()} {(top + height).ToInvariantString()} A {r.ToInvariantString()} {r.ToInvariantString()} 0 0 1 {cx.ToInvariantString()} {(top + height - r).ToInvariantString()} Z";
 
-                var fill = PickColor(Items.IndexOf(data), Fills, Fill);
-                var stroke = PickColor(Items.IndexOf(data), Strokes, Stroke);
+                var fill = PickColor(ItemIndex(data), Fills, Fill);
+                var stroke = PickColor(ItemIndex(data), Strokes, Stroke);
                 var fillRef = gradient ? grad.Url(fill ?? "var(--rz-series-color)", 1) : (FillMode == FillMode.None ? "none" : fill);
 
                 <Path @key="@path" D="@path" Stroke="@stroke" StrokeWidth="@StrokeWidth" Fill="@fillRef" LineType="@LineType" Style="@style" />

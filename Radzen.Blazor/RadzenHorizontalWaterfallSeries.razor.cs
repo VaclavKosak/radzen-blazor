@@ -200,7 +200,7 @@ namespace Radzen.Blazor
         protected override string TooltipStyle(TItem item)
         {
             var style = base.TooltipStyle(item);
-            var index = Items.IndexOf(item);
+            var index = ItemIndex(item);
             if (index < 0)
             {
                 return style;
@@ -237,7 +237,7 @@ namespace Radzen.Blazor
         internal override double TooltipX(TItem item)
         {
             var chart = RequireChart();
-            var index = Items.IndexOf(item);
+            var index = ItemIndex(item);
             if (index < 0)
             {
                 return 0;

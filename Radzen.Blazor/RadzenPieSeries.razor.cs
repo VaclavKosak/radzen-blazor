@@ -338,10 +338,10 @@ namespace Radzen.Blazor
                 {
                     builder.OpenComponent<LegendItem>(0);
                     builder.AddAttribute(1, nameof(LegendItem.Text), TooltipTitle(data));
-                    builder.AddAttribute(2, nameof(LegendItem.Class), SeriesItemClass(Items.IndexOf(data)));
+                    builder.AddAttribute(2, nameof(LegendItem.Class), SeriesItemClass(ItemIndex(data)));
                     builder.AddAttribute(3, nameof(LegendItem.MarkerSize), MarkerSize);
                     builder.AddAttribute(4, nameof(LegendItem.MarkerType), MarkerType);
-                    builder.AddAttribute(5, nameof(LegendItem.Color), PickColor(Items.IndexOf(data), Fills));
+                    builder.AddAttribute(5, nameof(LegendItem.Color), PickColor(ItemIndex(data), Fills));
                     builder.AddAttribute(6, nameof(LegendItem.Click), EventCallback.Factory.Create(this, () => OnLegendClick(data!)));
                     builder.AddAttribute(7, nameof(LegendItem.Clickable), clickable);
 
@@ -351,7 +351,7 @@ namespace Radzen.Blazor
                         builder.AddAttribute(9, nameof(LegendItem.MouseLeave), EventCallback.Factory.Create<MouseEventArgs>(this, args => OnLegendMouseLeave()));
                     }
 
-                    builder.AddAttribute(10, nameof(LegendItem.ChildContent), RenderLegendItemContent(clickable, TooltipTitle(data), data, PickColor(Items.IndexOf(data), Fills)));
+                    builder.AddAttribute(10, nameof(LegendItem.ChildContent), RenderLegendItemContent(clickable, TooltipTitle(data), data, PickColor(ItemIndex(data), Fills)));
 
                     builder.CloseComponent();
                 }
@@ -472,7 +472,7 @@ namespace Radzen.Blazor
         /// <inheritdoc />
         protected override string TooltipClass(TItem item)
         {
-            return $"{base.TooltipClass(item)} rz-pie-tooltip {SeriesItemTooltipClass(Items.IndexOf(item))}";
+            return $"{base.TooltipClass(item)} rz-pie-tooltip {SeriesItemTooltipClass(ItemIndex(item))}";
         }
 
         /// <inheritdoc />
@@ -480,7 +480,7 @@ namespace Radzen.Blazor
         {
             var style = base.TooltipStyle(item);
 
-            var index = Items.IndexOf(item);
+            var index = ItemIndex(item);
 
             if (index >= 0)
             {

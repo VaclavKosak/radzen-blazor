@@ -204,7 +204,7 @@ namespace Radzen.Blazor
         {
             var style = base.TooltipStyle(item);
 
-            var index = Items.IndexOf(item);
+            var index = ItemIndex(item);
 
             if (index >= 0)
             {

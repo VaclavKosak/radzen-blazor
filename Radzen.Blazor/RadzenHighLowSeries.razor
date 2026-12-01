@@ -43,7 +43,7 @@
 
                 var path = $"M {cx.ToInvariantString()} {highY.ToInvariantString()} L {cx.ToInvariantString()} {lowY.ToInvariantString()}";
 
-                <Path @key="@($"hl-{Items.IndexOf(data)}")" D="@path" Stroke="@Stroke" StrokeWidth="@StrokeWidth" LineType="@LineType" Fill="none" Style="@style" />
+                <Path @key="@($"hl-{ItemIndex(data)}")" D="@path" Stroke="@Stroke" StrokeWidth="@StrokeWidth" LineType="@LineType" Fill="none" Style="@style" />
             }
         </g>;
     }
