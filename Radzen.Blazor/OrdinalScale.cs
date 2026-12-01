@@ -6,7 +6,40 @@ namespace Radzen.Blazor
 {
     internal class OrdinalScale : LinearScale
     {
-        public IList<object>? Data { get; set; }
+        IList<object>? data;
+        FirstIndexMap<object>? dataIndexes;
+        int dataIndexesCount;
+
+        public IList<object>? Data
+        {
+            get => data;
+            set
+            {
+                data = value;
+                dataIndexes = null;
+            }
+        }
+
+        /// <summary>
+        /// Returns the index of the first category equal to <paramref name="value"/>, or -1. Same result as
+        /// <c>Data.IndexOf(value)</c>, but O(1) after the first call, so mapping every item of a series to its
+        /// category stays linear instead of quadratic.
+        /// </summary>
+        internal int IndexOf(object? value)
+        {
+            if (data == null)
+            {
+                return -1;
+            }
+
+            if (dataIndexes == null || dataIndexesCount != data.Count)
+            {
+                dataIndexes = new FirstIndexMap<object>(data);
+                dataIndexesCount = data.Count;
+            }
+
+            return dataIndexes.IndexOf(value!);
+        }
 
         /// <summary>
         /// Controls the space reserved at each end of the axis. <see cref="TickPlacement.Between" />

@@ -179,15 +179,25 @@ namespace Radzen.Blazor
             {
                 if (String.IsNullOrEmpty(CategoryProperty))
                 {
-                    return (item) => Items.IndexOf(item);
+                    return ItemIndex();
                 }
 
                 var ordinalCategory = PropertyAccess.Getter<TItem, object>(CategoryProperty);
 
-                return (item) => ordinal.Data?.IndexOf(ordinalCategory(item)) ?? -1;
+                return (item) => ordinal.IndexOf(ordinalCategory(item));
             }
 
-            return (item) => Items.IndexOf(item);
+            return ItemIndex();
+        }
+
+        // Same result as Items.IndexOf(item), but the lookup table is built once per accessor, so mapping
+        // every item to its position is O(n) instead of O(n²).
+        Func<TItem, double> ItemIndex()
+        {
+            var items = Items;
+            FirstIndexMap<TItem>? indexes = null;
+
+            return (item) => (indexes ??= new FirstIndexMap<TItem>(items)).IndexOf(item);
         }
 
         /// <summary>
@@ -1244,11 +1254,15 @@ namespace Radzen.Blazor
 
             if (scale is OrdinalScale ordinal && ordinal.Data != null)
             {
+                var categories = new FirstIndexMap<object>(data);
+
                 foreach (var item in ordinal.Data)
                 {
-                    if (!data.Contains(item))
+                    if (!categories.Contains(item))
                     {
-                        var index = ordinal.Data.IndexOf(item);
+                        categories.Add(item, 0);
+
+                        var index = ordinal.IndexOf(item);
                         if (index <= data.Count)
                         {
                             data.Insert(index, item);

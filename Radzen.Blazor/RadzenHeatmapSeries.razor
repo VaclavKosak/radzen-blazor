@@ -35,7 +35,8 @@
                     continue;
                 }
 
-                var fill = PickColor(Items.IndexOf(item), null, Fill, ColorRange, intensity) ?? "transparent";
+                // The index only selects from Fills, which a heatmap does not pass, so skip the O(n) Items.IndexOf per cell.
+                var fill = PickColor(0, null, Fill, ColorRange, intensity) ?? "transparent";
                 var x = cx - halfWidthPx;
                 var y = cy - halfHeightPx;
                 var cellItem = item;
