@@ -1,16 +1,32 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <!-- A local Radzen.Blazor build has its compiled theme CSS only for net11.0; switch both builds with -p:AppTargetFramework=net11.0 to compare them. -->
+    <AppTargetFramework Condition="'$(AppTargetFramework)' == '' and '$(RadzenSource)' != ''">net11.0</AppTargetFramework>
+    <AppTargetFramework Condition="'$(AppTargetFramework)' == ''">net10.0</AppTargetFramework>
+    <TargetFramework>$(AppTargetFramework)</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
     <!-- Switch with: dotnet run -p:RadzenVersion=12.2.0 -->
     <RadzenVersion Condition="'$(RadzenVersion)' == ''">13.4.1</RadzenVersion>
+    <!-- Or build against a local checkout: dotnet run -p:RadzenSource=C:\src\radzen-blazor -p:RadzenLabel=perf/chart-ordinal-category-index -->
+    <RadzenLabel Condition="'$(RadzenLabel)' == '' and '$(RadzenSource)' != ''">local build</RadzenLabel>
   </PropertyGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(RadzenSource)' == ''">
     <PackageReference Include="Radzen.Blazor" Version="$(RadzenVersion)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RadzenSource)' != ''">
+    <ProjectReference Include="$(RadzenSource)\Radzen.Blazor\Radzen.Blazor.csproj" />
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RadzenSource</_Parameter1>
+      <_Parameter2>$(RadzenLabel)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="System.Linq.Dynamic.Core" Version="1.7.4" />
   </ItemGroup>
 

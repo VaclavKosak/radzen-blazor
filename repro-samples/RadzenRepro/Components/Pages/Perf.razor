@@ -1,0 +1,121 @@
+@page "/perf"
+@using System.Reflection
+@rendermode InteractiveServer
+
+<PageTitle>Chart and Tree performance</PageTitle>
+
+<style>
+    .perf-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+    .perf-time { font: 600 1.25rem/1 ui-monospace, monospace; min-width: 9ch; }
+    .perf-host { border: 1px solid var(--rz-base-300); border-radius: 4px; min-height: 60px; }
+    .perf-tree { height: 260px; overflow: auto; }
+</style>
+
+<div class="rz-p-6" style="max-width: 1100px">
+    <RadzenText TextStyle="TextStyle.H4" class="rz-mb-1">Chart and Tree performance</RadzenText>
+    <RadzenText TextStyle="TextStyle.Body1" class="rz-mb-6">
+        Radzen.Blazor: <strong id="radzen-version">@RadzenVersion</strong>.
+        The time is measured in the browser, from the click until the component stops changing the DOM.
+    </RadzenText>
+
+    <section class="rz-mb-8">
+        <RadzenText TextStyle="TextStyle.H6">1 · Two line series with string categories</RadzenText>
+        <div class="perf-row rz-mb-2">
+            <RadzenSelectBar @bind-Value="@lineCount" TValue="int" Size="ButtonSize.Small" id="line-count">
+                <Items>
+                    @foreach (var n in new[] { 2000, 8000, 16000 })
+                    {
+                        <RadzenSelectBarItem Text="@($"{n:N0} points")" Value="@n" />
+                    }
+                </Items>
+            </RadzenSelectBar>
+            <span onclick="perfWatch('line-host','line-time','.rz-line-series path')"><RadzenButton id="line-render" Text="Render chart" Size="ButtonSize.Small" Click="@(() => { lineData = Points(lineCount); })" /></span>
+            <RadzenButton Text="Clear" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Light" Click="@(() => lineData = null)" />
+            <span class="perf-time" id="line-time">–</span>
+        </div>
+        <div id="line-host" class="perf-host">
+            @if (lineData != null)
+            {
+                <RadzenChart Style="height: 260px">
+                    <RadzenLineSeries Data="@lineData" CategoryProperty="Name" ValueProperty="Sales" Title="Sales" />
+                    <RadzenLineSeries Data="@lineData" CategoryProperty="Name" ValueProperty="Costs" Title="Costs" />
+                    <RadzenCategoryAxis Visible="false" />
+                </RadzenChart>
+            }
+        </div>
+    </section>
+
+    <section class="rz-mb-8">
+        <RadzenText TextStyle="TextStyle.H6">2 · Full stacked area, two series, string categories</RadzenText>
+        <div class="perf-row rz-mb-2">
+            <RadzenSelectBar @bind-Value="@stackedCount" TValue="int" Size="ButtonSize.Small" id="stacked-count">
+                <Items>
+                    @foreach (var n in new[] { 500, 1000, 2000 })
+                    {
+                        <RadzenSelectBarItem Text="@($"{n:N0} points")" Value="@n" />
+                    }
+                </Items>
+            </RadzenSelectBar>
+            <span onclick="perfWatch('stacked-host','stacked-time','.rz-full-stacked-area-series path')"><RadzenButton id="stacked-render" Text="Render chart" Size="ButtonSize.Small" Click="@(() => { stackedData = Points(stackedCount); })" /></span>
+            <RadzenButton Text="Clear" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Light" Click="@(() => stackedData = null)" />
+            <span class="perf-time" id="stacked-time">–</span>
+        </div>
+        <div id="stacked-host" class="perf-host">
+            @if (stackedData != null)
+            {
+                <RadzenChart Style="height: 260px">
+                    <RadzenFullStackedAreaSeries Data="@stackedData" CategoryProperty="Name" ValueProperty="Sales" Title="Sales" />
+                    <RadzenFullStackedAreaSeries Data="@stackedData" CategoryProperty="Name" ValueProperty="Costs" Title="Costs" />
+                    <RadzenCategoryAxis Visible="false" />
+                </RadzenChart>
+            }
+        </div>
+    </section>
+
+    <section class="rz-mb-8">
+        <RadzenText TextStyle="TextStyle.H6">3 · Tree with one level of items (Data + RadzenTreeLevel)</RadzenText>
+        <div class="perf-row rz-mb-2">
+            <RadzenSelectBar @bind-Value="@treeCount" TValue="int" Size="ButtonSize.Small" id="tree-count">
+                <Items>
+                    @foreach (var n in new[] { 2000, 8000, 16000 })
+                    {
+                        <RadzenSelectBarItem Text="@($"{n:N0} items")" Value="@n" />
+                    }
+                </Items>
+            </RadzenSelectBar>
+            <span onclick="perfWatch('tree-host','tree-time','[role=treeitem]')"><RadzenButton id="tree-render" Text="Render tree" Size="ButtonSize.Small" Click="@(() => { treeData = Points(treeCount); })" /></span>
+            <RadzenButton Text="Clear" Size="ButtonSize.Small" ButtonStyle="ButtonStyle.Light" Click="@(() => treeData = null)" />
+            <span class="perf-time" id="tree-time">–</span>
+        </div>
+        <div id="tree-host" class="perf-host perf-tree">
+            @if (treeData != null)
+            {
+                <RadzenTree Data="@treeData">
+                    <RadzenTreeLevel TextProperty="Name" HasChildren="@(_ => false)" />
+                </RadzenTree>
+            }
+        </div>
+    </section>
+</div>
+
+@code {
+    record Point(string Name, double Sales, double Costs);
+
+    static List<Point> Points(int n) =>
+        Enumerable.Range(0, n).Select(i => new Point($"Item {i}", 50 + 40 * Math.Sin(i / 25.0), 30 + 20 * Math.Cos(i / 40.0))).ToList();
+
+    int lineCount = 8000, stackedCount = 1000, treeCount = 8000;
+    List<Point>? lineData, stackedData, treeData;
+
+    static readonly string RadzenVersion = DescribeRadzen();
+
+    static string DescribeRadzen()
+    {
+        var radzen = typeof(RadzenChart).Assembly;
+        var version = radzen.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
+            ?? radzen.GetName().Version?.ToString() ?? "?";
+        var source = typeof(Perf).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().FirstOrDefault(a => a.Key == "RadzenSource")?.Value;
+
+        return source == null ? $"{version} (NuGet)" : $"{version} ({source})";
+    }
+}
