@@ -75,6 +75,9 @@ namespace Radzen.Blazor.Tests
 
             AssertSameAsIndexOf(values, new object[] { "a", new EqualsOnly(1), new EqualsOnly(2), new EqualsOnly(3) });
 
+            // Every value has the same unreliable type.
+            AssertSameAsIndexOf(new List<object> { new EqualsOnly(1), new EqualsOnly(2) }, new object[] { new EqualsOnly(2), new EqualsOnly(3) });
+
             // Only the probe has an unreliable hash.
             AssertSameAsIndexOf(new List<object> { "a", "b" }, new object[] { new EqualsOnly(1), "b" });
         }
@@ -279,6 +282,43 @@ namespace Radzen.Blazor.Tests
 
             Assert.Equal(0, series.ItemIndex(new("b", 2)));
             Assert.Equal(1, series.ItemIndex(new("a", 1)));
+        }
+
+        // An equal item placed before the cached one: the cached position still holds an equal item, so only dropping
+        // the cache finds the new first index.
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task ItemIndex_IsTheFirstIndex_WhenAnEqualItemIsPlacedBefore(bool reload)
+        {
+            using var ctx = CreateChartContext();
+
+            var data = new List<Point> { new("a", 1), new("b", 2), new("c", 3) };
+
+            void Render(IRenderedComponent<RadzenChart> chart) => chart.SetParametersAndRender(p => p
+                .AddChildContent<RadzenLineSeries<Point>>(s => s
+                    .Add(x => x.ValueProperty, nameof(Point.Value))
+                    .Add(x => x.Data, data)));
+
+            var chart = ctx.RenderComponent<RadzenChart>();
+            Render(chart);
+
+            var series = chart.FindComponent<RadzenLineSeries<Point>>().Instance;
+            Assert.Equal(2, series.ItemIndex(new("c", 3)));
+
+            data[0] = new("c", 3);
+
+            if (reload)
+            {
+                // Only the cache drop in Reload is under test, not a parameter set that may follow it.
+                await chart.InvokeAsync(((IChartSeriesDataCache)series).Invalidate);
+            }
+            else
+            {
+                Render(chart);
+            }
+
+            Assert.Equal(0, series.ItemIndex(new("c", 3)));
         }
 
         // IEquatable<T> without overriding GetHashCode: EqualityComparer<T>.Default compares with IEquatable but
