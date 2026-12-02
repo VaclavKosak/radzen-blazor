@@ -1,0 +1,756 @@
+master,alloc,Line by date x1,12,ms,1.210
+master,alloc,Line by date x1,12,alloc_mb,0.360
+master,alloc,Line by date x1,12,ms,0.720
+master,alloc,Line by date x1,12,alloc_mb,0.369
+master,alloc,Line by date x1,12,ms,0.746
+master,alloc,Line by date x1,12,alloc_mb,0.369
+master,alloc,Line by date x1,12,ms,0.588
+master,alloc,Line by date x1,12,alloc_mb,0.369
+master,alloc,Line by date x1,12,ms,0.581
+master,alloc,Line by date x1,12,alloc_mb,0.369
+master,alloc,Line by date x1,12,ms,0.610
+master,alloc,Line by date x1,12,alloc_mb,0.369
+master,alloc,Line by date x1,12,ms,0.748
+master,alloc,Line by date x1,12,alloc_mb,0.369
+master,alloc,Line by date x1,100,ms,0.977
+master,alloc,Line by date x1,100,alloc_mb,0.820
+master,alloc,Line by date x1,100,ms,0.807
+master,alloc,Line by date x1,100,alloc_mb,0.564
+master,alloc,Line by date x1,100,ms,0.783
+master,alloc,Line by date x1,100,alloc_mb,0.564
+master,alloc,Line by date x1,100,ms,0.800
+master,alloc,Line by date x1,100,alloc_mb,0.564
+master,alloc,Line by date x1,100,ms,0.742
+master,alloc,Line by date x1,100,alloc_mb,0.564
+master,alloc,Line by date x1,100,ms,1.114
+master,alloc,Line by date x1,100,alloc_mb,0.564
+master,alloc,Line by date x1,100,ms,0.987
+master,alloc,Line by date x1,100,alloc_mb,0.564
+master,alloc,Line by date x1,1000,ms,3.938
+master,alloc,Line by date x1,1000,alloc_mb,5.755
+master,alloc,Line by date x1,1000,ms,2.744
+master,alloc,Line by date x1,1000,alloc_mb,3.113
+master,alloc,Line by date x1,1000,ms,2.751
+master,alloc,Line by date x1,1000,alloc_mb,3.113
+master,alloc,Line by date x1,1000,ms,2.721
+master,alloc,Line by date x1,1000,alloc_mb,3.113
+master,alloc,Line by date x1,1000,ms,2.848
+master,alloc,Line by date x1,1000,alloc_mb,3.113
+master,alloc,Line by date x1,1000,ms,2.760
+master,alloc,Line by date x1,1000,alloc_mb,3.113
+master,alloc,Line by date x1,1000,ms,2.906
+master,alloc,Line by date x1,1000,alloc_mb,3.113
+master,alloc,Line x1,12,ms,0.832
+master,alloc,Line x1,12,alloc_mb,0.394
+master,alloc,Line x1,12,ms,0.740
+master,alloc,Line x1,12,alloc_mb,0.406
+master,alloc,Line x1,12,ms,0.690
+master,alloc,Line x1,12,alloc_mb,0.406
+master,alloc,Line x1,12,ms,0.675
+master,alloc,Line x1,12,alloc_mb,0.406
+master,alloc,Line x1,12,ms,0.664
+master,alloc,Line x1,12,alloc_mb,0.406
+master,alloc,Line x1,12,ms,0.725
+master,alloc,Line x1,12,alloc_mb,0.406
+master,alloc,Line x1,12,ms,1.058
+master,alloc,Line x1,12,alloc_mb,0.406
+master,alloc,Line x1,100,ms,2.831
+master,alloc,Line x1,100,alloc_mb,0.828
+master,alloc,Line x1,100,ms,1.080
+master,alloc,Line x1,100,alloc_mb,0.783
+master,alloc,Line x1,100,ms,1.001
+master,alloc,Line x1,100,alloc_mb,0.783
+master,alloc,Line x1,100,ms,1.008
+master,alloc,Line x1,100,alloc_mb,0.783
+master,alloc,Line x1,100,ms,1.309
+master,alloc,Line x1,100,alloc_mb,0.783
+master,alloc,Line x1,100,ms,1.065
+master,alloc,Line x1,100,alloc_mb,0.783
+master,alloc,Line x1,100,ms,0.990
+master,alloc,Line x1,100,alloc_mb,0.783
+master,alloc,Line x1,1000,ms,9.576
+master,alloc,Line x1,1000,alloc_mb,3.807
+master,alloc,Line x1,1000,ms,8.823
+master,alloc,Line x1,1000,alloc_mb,3.682
+master,alloc,Line x1,1000,ms,8.706
+master,alloc,Line x1,1000,alloc_mb,3.682
+master,alloc,Line x1,1000,ms,8.966
+master,alloc,Line x1,1000,alloc_mb,3.682
+master,alloc,Line x1,1000,ms,8.809
+master,alloc,Line x1,1000,alloc_mb,3.682
+master,alloc,Line x1,1000,ms,8.763
+master,alloc,Line x1,1000,alloc_mb,3.682
+master,alloc,Line x1,1000,ms,8.566
+master,alloc,Line x1,1000,alloc_mb,3.682
+master,alloc,Column x1,12,ms,1.247
+master,alloc,Column x1,12,alloc_mb,0.453
+master,alloc,Column x1,12,ms,0.765
+master,alloc,Column x1,12,alloc_mb,0.465
+master,alloc,Column x1,12,ms,0.707
+master,alloc,Column x1,12,alloc_mb,0.465
+master,alloc,Column x1,12,ms,0.703
+master,alloc,Column x1,12,alloc_mb,0.465
+master,alloc,Column x1,12,ms,0.745
+master,alloc,Column x1,12,alloc_mb,0.465
+master,alloc,Column x1,12,ms,0.690
+master,alloc,Column x1,12,alloc_mb,0.465
+master,alloc,Column x1,12,ms,0.698
+master,alloc,Column x1,12,alloc_mb,0.465
+master,alloc,Column x1,100,ms,1.257
+master,alloc,Column x1,100,alloc_mb,1.365
+master,alloc,Column x1,100,ms,1.214
+master,alloc,Column x1,100,alloc_mb,1.365
+master,alloc,Column x1,100,ms,1.201
+master,alloc,Column x1,100,alloc_mb,1.365
+master,alloc,Column x1,100,ms,1.226
+master,alloc,Column x1,100,alloc_mb,1.365
+master,alloc,Column x1,100,ms,1.263
+master,alloc,Column x1,100,alloc_mb,1.365
+master,alloc,Column x1,100,ms,1.218
+master,alloc,Column x1,100,alloc_mb,1.365
+master,alloc,Column x1,100,ms,1.267
+master,alloc,Column x1,100,alloc_mb,1.365
+master,alloc,Column x1,1000,ms,11.619
+master,alloc,Column x1,1000,alloc_mb,9.593
+master,alloc,Column x1,1000,ms,11.349
+master,alloc,Column x1,1000,alloc_mb,9.280
+master,alloc,Column x1,1000,ms,11.657
+master,alloc,Column x1,1000,alloc_mb,9.280
+master,alloc,Column x1,1000,ms,12.291
+master,alloc,Column x1,1000,alloc_mb,9.280
+master,alloc,Column x1,1000,ms,11.795
+master,alloc,Column x1,1000,alloc_mb,9.280
+master,alloc,Column x1,1000,ms,12.122
+master,alloc,Column x1,1000,alloc_mb,9.280
+master,alloc,Column x1,1000,ms,11.916
+master,alloc,Column x1,1000,alloc_mb,9.280
+master,alloc,Candlestick x1,12,ms,0.910
+master,alloc,Candlestick x1,12,alloc_mb,0.495
+master,alloc,Candlestick x1,12,ms,0.806
+master,alloc,Candlestick x1,12,alloc_mb,0.507
+master,alloc,Candlestick x1,12,ms,0.761
+master,alloc,Candlestick x1,12,alloc_mb,0.507
+master,alloc,Candlestick x1,12,ms,0.731
+master,alloc,Candlestick x1,12,alloc_mb,0.507
+master,alloc,Candlestick x1,12,ms,0.706
+master,alloc,Candlestick x1,12,alloc_mb,0.508
+master,alloc,Candlestick x1,12,ms,0.750
+master,alloc,Candlestick x1,12,alloc_mb,0.508
+master,alloc,Candlestick x1,12,ms,0.737
+master,alloc,Candlestick x1,12,alloc_mb,0.508
+master,alloc,Candlestick x1,100,ms,1.531
+master,alloc,Candlestick x1,100,alloc_mb,1.772
+master,alloc,Candlestick x1,100,ms,1.716
+master,alloc,Candlestick x1,100,alloc_mb,1.693
+master,alloc,Candlestick x1,100,ms,1.692
+master,alloc,Candlestick x1,100,alloc_mb,1.693
+master,alloc,Candlestick x1,100,ms,1.714
+master,alloc,Candlestick x1,100,alloc_mb,1.693
+master,alloc,Candlestick x1,100,ms,1.721
+master,alloc,Candlestick x1,100,alloc_mb,1.693
+master,alloc,Candlestick x1,100,ms,1.682
+master,alloc,Candlestick x1,100,alloc_mb,1.694
+master,alloc,Candlestick x1,100,ms,1.598
+master,alloc,Candlestick x1,100,alloc_mb,1.693
+master,alloc,Candlestick x1,1000,ms,19.300
+master,alloc,Candlestick x1,1000,alloc_mb,15.186
+master,alloc,Candlestick x1,1000,ms,18.873
+master,alloc,Candlestick x1,1000,alloc_mb,13.842
+master,alloc,Candlestick x1,1000,ms,19.999
+master,alloc,Candlestick x1,1000,alloc_mb,13.842
+master,alloc,Candlestick x1,1000,ms,19.649
+master,alloc,Candlestick x1,1000,alloc_mb,13.842
+master,alloc,Candlestick x1,1000,ms,19.490
+master,alloc,Candlestick x1,1000,alloc_mb,13.842
+master,alloc,Candlestick x1,1000,ms,20.766
+master,alloc,Candlestick x1,1000,alloc_mb,13.842
+master,alloc,Candlestick x1,1000,ms,18.996
+master,alloc,Candlestick x1,1000,alloc_mb,13.842
+master,alloc,FullStackedArea x2,12,ms,1.048
+master,alloc,FullStackedArea x2,12,alloc_mb,0.568
+master,alloc,FullStackedArea x2,12,ms,0.932
+master,alloc,FullStackedArea x2,12,alloc_mb,0.580
+master,alloc,FullStackedArea x2,12,ms,1.112
+master,alloc,FullStackedArea x2,12,alloc_mb,0.580
+master,alloc,FullStackedArea x2,12,ms,0.961
+master,alloc,FullStackedArea x2,12,alloc_mb,0.580
+master,alloc,FullStackedArea x2,12,ms,0.974
+master,alloc,FullStackedArea x2,12,alloc_mb,0.580
+master,alloc,FullStackedArea x2,12,ms,0.861
+master,alloc,FullStackedArea x2,12,alloc_mb,0.580
+master,alloc,FullStackedArea x2,12,ms,0.974
+master,alloc,FullStackedArea x2,12,alloc_mb,0.580
+master,alloc,FullStackedArea x2,100,ms,17.329
+master,alloc,FullStackedArea x2,100,alloc_mb,1.904
+master,alloc,FullStackedArea x2,100,ms,17.481
+master,alloc,FullStackedArea x2,100,alloc_mb,1.884
+master,alloc,FullStackedArea x2,100,ms,17.467
+master,alloc,FullStackedArea x2,100,alloc_mb,1.884
+master,alloc,FullStackedArea x2,100,ms,18.477
+master,alloc,FullStackedArea x2,100,alloc_mb,1.884
+master,alloc,FullStackedArea x2,100,ms,18.149
+master,alloc,FullStackedArea x2,100,alloc_mb,1.884
+master,alloc,FullStackedArea x2,100,ms,17.561
+master,alloc,FullStackedArea x2,100,alloc_mb,1.884
+master,alloc,FullStackedArea x2,100,ms,18.052
+master,alloc,FullStackedArea x2,100,alloc_mb,1.884
+master,alloc,FullStackedArea x2,1000,ms,15651.552
+master,alloc,FullStackedArea x2,1000,alloc_mb,16.962
+master,alloc,FullStackedArea x2,1000,ms,18894.166
+master,alloc,FullStackedArea x2,1000,alloc_mb,15.900
+master,alloc,FullStackedArea x2,1000,ms,16949.209
+master,alloc,FullStackedArea x2,1000,alloc_mb,15.900
+master,alloc,FullStackedArea x2,1000,ms,16710.299
+master,alloc,FullStackedArea x2,1000,alloc_mb,15.900
+master,alloc,FullStackedArea x2,1000,ms,16634.313
+master,alloc,FullStackedArea x2,1000,alloc_mb,15.900
+master,alloc,FullStackedArea x2,1000,ms,17355.477
+master,alloc,FullStackedArea x2,1000,alloc_mb,15.900
+master,alloc,FullStackedArea x2,1000,ms,16597.445
+master,alloc,FullStackedArea x2,1000,alloc_mb,15.901
+master,alloc,Tree flat plain,20,ms,36.123
+master,alloc,Tree flat plain,20,alloc_mb,0.627
+master,alloc,Tree flat plain,20,ms,3.360
+master,alloc,Tree flat plain,20,alloc_mb,0.394
+master,alloc,Tree flat plain,20,ms,0.935
+master,alloc,Tree flat plain,20,alloc_mb,0.372
+master,alloc,Tree flat plain,20,ms,0.851
+master,alloc,Tree flat plain,20,alloc_mb,0.372
+master,alloc,Tree flat plain,20,ms,0.869
+master,alloc,Tree flat plain,20,alloc_mb,0.372
+master,alloc,Tree flat plain,20,ms,1.101
+master,alloc,Tree flat plain,20,alloc_mb,0.372
+master,alloc,Tree flat plain,20,ms,0.944
+master,alloc,Tree flat plain,20,alloc_mb,0.372
+master,alloc,Tree flat plain,400,ms,4.927
+master,alloc,Tree flat plain,400,alloc_mb,4.524
+master,alloc,Tree flat plain,400,ms,4.321
+master,alloc,Tree flat plain,400,alloc_mb,4.368
+master,alloc,Tree flat plain,400,ms,4.826
+master,alloc,Tree flat plain,400,alloc_mb,4.368
+master,alloc,Tree flat plain,400,ms,4.983
+master,alloc,Tree flat plain,400,alloc_mb,4.368
+master,alloc,Tree flat plain,400,ms,8.873
+master,alloc,Tree flat plain,400,alloc_mb,4.368
+master,alloc,Tree flat plain,400,ms,4.861
+master,alloc,Tree flat plain,400,alloc_mb,4.368
+master,alloc,Tree flat plain,400,ms,5.008
+master,alloc,Tree flat plain,400,alloc_mb,4.368
+master,alloc,Tree flat plain,4000,ms,122.328
+master,alloc,Tree flat plain,4000,alloc_mb,59.386
+master,alloc,Tree flat plain,4000,ms,126.352
+master,alloc,Tree flat plain,4000,alloc_mb,49.198
+master,alloc,Tree flat plain,4000,ms,126.228
+master,alloc,Tree flat plain,4000,alloc_mb,49.197
+master,alloc,Tree flat plain,4000,ms,125.930
+master,alloc,Tree flat plain,4000,alloc_mb,49.197
+master,alloc,Tree flat plain,4000,ms,126.757
+master,alloc,Tree flat plain,4000,alloc_mb,49.198
+master,alloc,Tree flat plain,4000,ms,137.893
+master,alloc,Tree flat plain,4000,alloc_mb,49.197
+master,alloc,Tree flat plain,4000,ms,133.737
+master,alloc,Tree flat plain,4000,alloc_mb,49.198
+chart,alloc,Line by date x1,12,ms,1.222
+chart,alloc,Line by date x1,12,alloc_mb,0.360
+chart,alloc,Line by date x1,12,ms,0.755
+chart,alloc,Line by date x1,12,alloc_mb,0.369
+chart,alloc,Line by date x1,12,ms,0.792
+chart,alloc,Line by date x1,12,alloc_mb,0.369
+chart,alloc,Line by date x1,12,ms,0.692
+chart,alloc,Line by date x1,12,alloc_mb,0.365
+chart,alloc,Line by date x1,12,ms,1.692
+chart,alloc,Line by date x1,12,alloc_mb,0.373
+chart,alloc,Line by date x1,12,ms,0.828
+chart,alloc,Line by date x1,12,alloc_mb,0.356
+chart,alloc,Line by date x1,12,ms,0.786
+chart,alloc,Line by date x1,12,alloc_mb,0.369
+chart,alloc,Line by date x1,100,ms,0.996
+chart,alloc,Line by date x1,100,alloc_mb,0.820
+chart,alloc,Line by date x1,100,ms,0.776
+chart,alloc,Line by date x1,100,alloc_mb,0.560
+chart,alloc,Line by date x1,100,ms,1.991
+chart,alloc,Line by date x1,100,alloc_mb,0.572
+chart,alloc,Line by date x1,100,ms,0.894
+chart,alloc,Line by date x1,100,alloc_mb,0.548
+chart,alloc,Line by date x1,100,ms,0.991
+chart,alloc,Line by date x1,100,alloc_mb,0.555
+chart,alloc,Line by date x1,100,ms,0.917
+chart,alloc,Line by date x1,100,alloc_mb,0.565
+chart,alloc,Line by date x1,100,ms,0.756
+chart,alloc,Line by date x1,100,alloc_mb,0.564
+chart,alloc,Line by date x1,1000,ms,4.141
+chart,alloc,Line by date x1,1000,alloc_mb,5.755
+chart,alloc,Line by date x1,1000,ms,3.249
+chart,alloc,Line by date x1,1000,alloc_mb,3.113
+chart,alloc,Line by date x1,1000,ms,2.841
+chart,alloc,Line by date x1,1000,alloc_mb,3.113
+chart,alloc,Line by date x1,1000,ms,2.987
+chart,alloc,Line by date x1,1000,alloc_mb,3.113
+chart,alloc,Line by date x1,1000,ms,2.993
+chart,alloc,Line by date x1,1000,alloc_mb,3.113
+chart,alloc,Line by date x1,1000,ms,2.934
+chart,alloc,Line by date x1,1000,alloc_mb,3.113
+chart,alloc,Line by date x1,1000,ms,2.978
+chart,alloc,Line by date x1,1000,alloc_mb,3.113
+chart,alloc,Line x1,12,ms,0.771
+chart,alloc,Line x1,12,alloc_mb,0.395
+chart,alloc,Line x1,12,ms,0.660
+chart,alloc,Line x1,12,alloc_mb,0.407
+chart,alloc,Line x1,12,ms,0.710
+chart,alloc,Line x1,12,alloc_mb,0.407
+chart,alloc,Line x1,12,ms,0.692
+chart,alloc,Line x1,12,alloc_mb,0.407
+chart,alloc,Line x1,12,ms,0.722
+chart,alloc,Line x1,12,alloc_mb,0.407
+chart,alloc,Line x1,12,ms,0.705
+chart,alloc,Line x1,12,alloc_mb,0.407
+chart,alloc,Line x1,12,ms,0.807
+chart,alloc,Line x1,12,alloc_mb,0.404
+chart,alloc,Line x1,100,ms,3.873
+chart,alloc,Line x1,100,alloc_mb,0.839
+chart,alloc,Line x1,100,ms,1.109
+chart,alloc,Line x1,100,alloc_mb,0.777
+chart,alloc,Line x1,100,ms,1.011
+chart,alloc,Line x1,100,alloc_mb,0.789
+chart,alloc,Line x1,100,ms,1.106
+chart,alloc,Line x1,100,alloc_mb,0.789
+chart,alloc,Line x1,100,ms,1.244
+chart,alloc,Line x1,100,alloc_mb,0.789
+chart,alloc,Line x1,100,ms,1.128
+chart,alloc,Line x1,100,alloc_mb,0.789
+chart,alloc,Line x1,100,ms,1.095
+chart,alloc,Line x1,100,alloc_mb,0.789
+chart,alloc,Line x1,1000,ms,4.145
+chart,alloc,Line x1,1000,alloc_mb,3.866
+chart,alloc,Line x1,1000,ms,3.499
+chart,alloc,Line x1,1000,alloc_mb,3.741
+chart,alloc,Line x1,1000,ms,3.749
+chart,alloc,Line x1,1000,alloc_mb,3.741
+chart,alloc,Line x1,1000,ms,3.669
+chart,alloc,Line x1,1000,alloc_mb,3.741
+chart,alloc,Line x1,1000,ms,3.571
+chart,alloc,Line x1,1000,alloc_mb,3.741
+chart,alloc,Line x1,1000,ms,3.544
+chart,alloc,Line x1,1000,alloc_mb,3.741
+chart,alloc,Line x1,1000,ms,3.446
+chart,alloc,Line x1,1000,alloc_mb,3.741
+chart,alloc,Column x1,12,ms,0.786
+chart,alloc,Column x1,12,alloc_mb,0.454
+chart,alloc,Column x1,12,ms,0.910
+chart,alloc,Column x1,12,alloc_mb,0.466
+chart,alloc,Column x1,12,ms,0.743
+chart,alloc,Column x1,12,alloc_mb,0.466
+chart,alloc,Column x1,12,ms,0.712
+chart,alloc,Column x1,12,alloc_mb,0.463
+chart,alloc,Column x1,12,ms,1.886
+chart,alloc,Column x1,12,alloc_mb,0.475
+chart,alloc,Column x1,12,ms,0.795
+chart,alloc,Column x1,12,alloc_mb,0.454
+chart,alloc,Column x1,12,ms,0.760
+chart,alloc,Column x1,12,alloc_mb,0.466
+chart,alloc,Column x1,100,ms,1.329
+chart,alloc,Column x1,100,alloc_mb,1.371
+chart,alloc,Column x1,100,ms,1.132
+chart,alloc,Column x1,100,alloc_mb,1.371
+chart,alloc,Column x1,100,ms,1.297
+chart,alloc,Column x1,100,alloc_mb,1.371
+chart,alloc,Column x1,100,ms,1.324
+chart,alloc,Column x1,100,alloc_mb,1.371
+chart,alloc,Column x1,100,ms,1.374
+chart,alloc,Column x1,100,alloc_mb,1.371
+chart,alloc,Column x1,100,ms,1.399
+chart,alloc,Column x1,100,alloc_mb,1.371
+chart,alloc,Column x1,100,ms,1.198
+chart,alloc,Column x1,100,alloc_mb,1.371
+chart,alloc,Column x1,1000,ms,6.700
+chart,alloc,Column x1,1000,alloc_mb,9.652
+chart,alloc,Column x1,1000,ms,6.835
+chart,alloc,Column x1,1000,alloc_mb,9.339
+chart,alloc,Column x1,1000,ms,6.566
+chart,alloc,Column x1,1000,alloc_mb,9.339
+chart,alloc,Column x1,1000,ms,7.221
+chart,alloc,Column x1,1000,alloc_mb,9.339
+chart,alloc,Column x1,1000,ms,6.683
+chart,alloc,Column x1,1000,alloc_mb,9.339
+chart,alloc,Column x1,1000,ms,6.736
+chart,alloc,Column x1,1000,alloc_mb,9.339
+chart,alloc,Column x1,1000,ms,6.533
+chart,alloc,Column x1,1000,alloc_mb,9.339
+chart,alloc,Candlestick x1,12,ms,0.889
+chart,alloc,Candlestick x1,12,alloc_mb,0.497
+chart,alloc,Candlestick x1,12,ms,0.876
+chart,alloc,Candlestick x1,12,alloc_mb,0.509
+chart,alloc,Candlestick x1,12,ms,0.912
+chart,alloc,Candlestick x1,12,alloc_mb,0.506
+chart,alloc,Candlestick x1,12,ms,2.190
+chart,alloc,Candlestick x1,12,alloc_mb,0.516
+chart,alloc,Candlestick x1,12,ms,0.952
+chart,alloc,Candlestick x1,12,alloc_mb,0.497
+chart,alloc,Candlestick x1,12,ms,0.888
+chart,alloc,Candlestick x1,12,alloc_mb,0.509
+chart,alloc,Candlestick x1,12,ms,0.761
+chart,alloc,Candlestick x1,12,alloc_mb,0.509
+chart,alloc,Candlestick x1,100,ms,1.461
+chart,alloc,Candlestick x1,100,alloc_mb,1.781
+chart,alloc,Candlestick x1,100,ms,1.480
+chart,alloc,Candlestick x1,100,alloc_mb,1.702
+chart,alloc,Candlestick x1,100,ms,1.842
+chart,alloc,Candlestick x1,100,alloc_mb,1.702
+chart,alloc,Candlestick x1,100,ms,1.819
+chart,alloc,Candlestick x1,100,alloc_mb,1.703
+chart,alloc,Candlestick x1,100,ms,1.898
+chart,alloc,Candlestick x1,100,alloc_mb,1.703
+chart,alloc,Candlestick x1,100,ms,1.523
+chart,alloc,Candlestick x1,100,alloc_mb,1.702
+chart,alloc,Candlestick x1,100,ms,1.805
+chart,alloc,Candlestick x1,100,alloc_mb,1.702
+chart,alloc,Candlestick x1,1000,ms,10.220
+chart,alloc,Candlestick x1,1000,alloc_mb,15.275
+chart,alloc,Candlestick x1,1000,ms,11.877
+chart,alloc,Candlestick x1,1000,alloc_mb,13.931
+chart,alloc,Candlestick x1,1000,ms,9.964
+chart,alloc,Candlestick x1,1000,alloc_mb,13.931
+chart,alloc,Candlestick x1,1000,ms,9.751
+chart,alloc,Candlestick x1,1000,alloc_mb,13.931
+chart,alloc,Candlestick x1,1000,ms,11.316
+chart,alloc,Candlestick x1,1000,alloc_mb,13.931
+chart,alloc,Candlestick x1,1000,ms,11.476
+chart,alloc,Candlestick x1,1000,alloc_mb,13.931
+chart,alloc,Candlestick x1,1000,ms,9.250
+chart,alloc,Candlestick x1,1000,alloc_mb,13.931
+chart,alloc,FullStackedArea x2,12,ms,1.056
+chart,alloc,FullStackedArea x2,12,alloc_mb,0.570
+chart,alloc,FullStackedArea x2,12,ms,0.958
+chart,alloc,FullStackedArea x2,12,alloc_mb,0.583
+chart,alloc,FullStackedArea x2,12,ms,0.967
+chart,alloc,FullStackedArea x2,12,alloc_mb,0.583
+chart,alloc,FullStackedArea x2,12,ms,0.873
+chart,alloc,FullStackedArea x2,12,alloc_mb,0.583
+chart,alloc,FullStackedArea x2,12,ms,0.969
+chart,alloc,FullStackedArea x2,12,alloc_mb,0.583
+chart,alloc,FullStackedArea x2,12,ms,1.075
+chart,alloc,FullStackedArea x2,12,alloc_mb,0.583
+chart,alloc,FullStackedArea x2,12,ms,1.323
+chart,alloc,FullStackedArea x2,12,alloc_mb,0.583
+chart,alloc,FullStackedArea x2,100,ms,4.043
+chart,alloc,FullStackedArea x2,100,alloc_mb,1.915
+chart,alloc,FullStackedArea x2,100,ms,4.113
+chart,alloc,FullStackedArea x2,100,alloc_mb,1.895
+chart,alloc,FullStackedArea x2,100,ms,4.253
+chart,alloc,FullStackedArea x2,100,alloc_mb,1.896
+chart,alloc,FullStackedArea x2,100,ms,4.122
+chart,alloc,FullStackedArea x2,100,alloc_mb,1.895
+chart,alloc,FullStackedArea x2,100,ms,4.660
+chart,alloc,FullStackedArea x2,100,alloc_mb,1.896
+chart,alloc,FullStackedArea x2,100,ms,4.221
+chart,alloc,FullStackedArea x2,100,alloc_mb,1.895
+chart,alloc,FullStackedArea x2,100,ms,4.381
+chart,alloc,FullStackedArea x2,100,alloc_mb,1.896
+chart,alloc,FullStackedArea x2,1000,ms,279.092
+chart,alloc,FullStackedArea x2,1000,alloc_mb,17.073
+chart,alloc,FullStackedArea x2,1000,ms,283.030
+chart,alloc,FullStackedArea x2,1000,alloc_mb,16.010
+chart,alloc,FullStackedArea x2,1000,ms,272.089
+chart,alloc,FullStackedArea x2,1000,alloc_mb,16.010
+chart,alloc,FullStackedArea x2,1000,ms,270.807
+chart,alloc,FullStackedArea x2,1000,alloc_mb,16.010
+chart,alloc,FullStackedArea x2,1000,ms,261.568
+chart,alloc,FullStackedArea x2,1000,alloc_mb,16.010
+chart,alloc,FullStackedArea x2,1000,ms,287.100
+chart,alloc,FullStackedArea x2,1000,alloc_mb,16.010
+chart,alloc,FullStackedArea x2,1000,ms,353.767
+chart,alloc,FullStackedArea x2,1000,alloc_mb,16.010
+chart,alloc,Tree flat plain,20,ms,48.257
+chart,alloc,Tree flat plain,20,alloc_mb,0.626
+chart,alloc,Tree flat plain,20,ms,4.338
+chart,alloc,Tree flat plain,20,alloc_mb,0.392
+chart,alloc,Tree flat plain,20,ms,1.182
+chart,alloc,Tree flat plain,20,alloc_mb,0.372
+chart,alloc,Tree flat plain,20,ms,1.094
+chart,alloc,Tree flat plain,20,alloc_mb,0.372
+chart,alloc,Tree flat plain,20,ms,0.960
+chart,alloc,Tree flat plain,20,alloc_mb,0.372
+chart,alloc,Tree flat plain,20,ms,1.024
+chart,alloc,Tree flat plain,20,alloc_mb,0.372
+chart,alloc,Tree flat plain,20,ms,1.092
+chart,alloc,Tree flat plain,20,alloc_mb,0.372
+chart,alloc,Tree flat plain,400,ms,4.948
+chart,alloc,Tree flat plain,400,alloc_mb,4.524
+chart,alloc,Tree flat plain,400,ms,6.016
+chart,alloc,Tree flat plain,400,alloc_mb,4.368
+chart,alloc,Tree flat plain,400,ms,5.471
+chart,alloc,Tree flat plain,400,alloc_mb,4.368
+chart,alloc,Tree flat plain,400,ms,5.464
+chart,alloc,Tree flat plain,400,alloc_mb,4.368
+chart,alloc,Tree flat plain,400,ms,5.297
+chart,alloc,Tree flat plain,400,alloc_mb,4.368
+chart,alloc,Tree flat plain,400,ms,5.023
+chart,alloc,Tree flat plain,400,alloc_mb,4.368
+chart,alloc,Tree flat plain,400,ms,5.266
+chart,alloc,Tree flat plain,400,alloc_mb,4.368
+chart,alloc,Tree flat plain,4000,ms,130.191
+chart,alloc,Tree flat plain,4000,alloc_mb,59.386
+chart,alloc,Tree flat plain,4000,ms,119.162
+chart,alloc,Tree flat plain,4000,alloc_mb,49.198
+chart,alloc,Tree flat plain,4000,ms,125.438
+chart,alloc,Tree flat plain,4000,alloc_mb,49.197
+chart,alloc,Tree flat plain,4000,ms,128.556
+chart,alloc,Tree flat plain,4000,alloc_mb,49.198
+chart,alloc,Tree flat plain,4000,ms,127.351
+chart,alloc,Tree flat plain,4000,alloc_mb,49.198
+chart,alloc,Tree flat plain,4000,ms,118.700
+chart,alloc,Tree flat plain,4000,alloc_mb,49.197
+chart,alloc,Tree flat plain,4000,ms,118.426
+chart,alloc,Tree flat plain,4000,alloc_mb,49.198
+tree,alloc,Line by date x1,12,ms,1.362
+tree,alloc,Line by date x1,12,alloc_mb,0.360
+tree,alloc,Line by date x1,12,ms,0.782
+tree,alloc,Line by date x1,12,alloc_mb,0.369
+tree,alloc,Line by date x1,12,ms,0.733
+tree,alloc,Line by date x1,12,alloc_mb,0.369
+tree,alloc,Line by date x1,12,ms,0.668
+tree,alloc,Line by date x1,12,alloc_mb,0.369
+tree,alloc,Line by date x1,12,ms,0.652
+tree,alloc,Line by date x1,12,alloc_mb,0.369
+tree,alloc,Line by date x1,12,ms,0.703
+tree,alloc,Line by date x1,12,alloc_mb,0.369
+tree,alloc,Line by date x1,12,ms,0.698
+tree,alloc,Line by date x1,12,alloc_mb,0.369
+tree,alloc,Line by date x1,100,ms,0.938
+tree,alloc,Line by date x1,100,alloc_mb,0.820
+tree,alloc,Line by date x1,100,ms,0.804
+tree,alloc,Line by date x1,100,alloc_mb,0.564
+tree,alloc,Line by date x1,100,ms,0.793
+tree,alloc,Line by date x1,100,alloc_mb,0.564
+tree,alloc,Line by date x1,100,ms,0.825
+tree,alloc,Line by date x1,100,alloc_mb,0.564
+tree,alloc,Line by date x1,100,ms,0.844
+tree,alloc,Line by date x1,100,alloc_mb,0.564
+tree,alloc,Line by date x1,100,ms,0.779
+tree,alloc,Line by date x1,100,alloc_mb,0.564
+tree,alloc,Line by date x1,100,ms,0.801
+tree,alloc,Line by date x1,100,alloc_mb,0.564
+tree,alloc,Line by date x1,1000,ms,4.054
+tree,alloc,Line by date x1,1000,alloc_mb,5.755
+tree,alloc,Line by date x1,1000,ms,2.775
+tree,alloc,Line by date x1,1000,alloc_mb,3.113
+tree,alloc,Line by date x1,1000,ms,3.055
+tree,alloc,Line by date x1,1000,alloc_mb,3.113
+tree,alloc,Line by date x1,1000,ms,2.878
+tree,alloc,Line by date x1,1000,alloc_mb,3.113
+tree,alloc,Line by date x1,1000,ms,3.062
+tree,alloc,Line by date x1,1000,alloc_mb,3.113
+tree,alloc,Line by date x1,1000,ms,3.016
+tree,alloc,Line by date x1,1000,alloc_mb,3.113
+tree,alloc,Line by date x1,1000,ms,3.150
+tree,alloc,Line by date x1,1000,alloc_mb,3.113
+tree,alloc,Line x1,12,ms,0.893
+tree,alloc,Line x1,12,alloc_mb,0.394
+tree,alloc,Line x1,12,ms,0.845
+tree,alloc,Line x1,12,alloc_mb,0.406
+tree,alloc,Line x1,12,ms,0.979
+tree,alloc,Line x1,12,alloc_mb,0.406
+tree,alloc,Line x1,12,ms,0.921
+tree,alloc,Line x1,12,alloc_mb,0.406
+tree,alloc,Line x1,12,ms,0.828
+tree,alloc,Line x1,12,alloc_mb,0.406
+tree,alloc,Line x1,12,ms,0.694
+tree,alloc,Line x1,12,alloc_mb,0.406
+tree,alloc,Line x1,12,ms,1.001
+tree,alloc,Line x1,12,alloc_mb,0.406
+tree,alloc,Line x1,100,ms,2.964
+tree,alloc,Line x1,100,alloc_mb,0.828
+tree,alloc,Line x1,100,ms,1.337
+tree,alloc,Line x1,100,alloc_mb,0.783
+tree,alloc,Line x1,100,ms,1.232
+tree,alloc,Line x1,100,alloc_mb,0.783
+tree,alloc,Line x1,100,ms,1.197
+tree,alloc,Line x1,100,alloc_mb,0.783
+tree,alloc,Line x1,100,ms,1.086
+tree,alloc,Line x1,100,alloc_mb,0.783
+tree,alloc,Line x1,100,ms,1.098
+tree,alloc,Line x1,100,alloc_mb,0.783
+tree,alloc,Line x1,100,ms,1.304
+tree,alloc,Line x1,100,alloc_mb,0.783
+tree,alloc,Line x1,1000,ms,9.593
+tree,alloc,Line x1,1000,alloc_mb,3.807
+tree,alloc,Line x1,1000,ms,8.985
+tree,alloc,Line x1,1000,alloc_mb,3.682
+tree,alloc,Line x1,1000,ms,8.734
+tree,alloc,Line x1,1000,alloc_mb,3.682
+tree,alloc,Line x1,1000,ms,8.826
+tree,alloc,Line x1,1000,alloc_mb,3.682
+tree,alloc,Line x1,1000,ms,8.946
+tree,alloc,Line x1,1000,alloc_mb,3.682
+tree,alloc,Line x1,1000,ms,8.944
+tree,alloc,Line x1,1000,alloc_mb,3.682
+tree,alloc,Line x1,1000,ms,9.484
+tree,alloc,Line x1,1000,alloc_mb,3.682
+tree,alloc,Column x1,12,ms,0.773
+tree,alloc,Column x1,12,alloc_mb,0.453
+tree,alloc,Column x1,12,ms,0.689
+tree,alloc,Column x1,12,alloc_mb,0.465
+tree,alloc,Column x1,12,ms,0.888
+tree,alloc,Column x1,12,alloc_mb,0.465
+tree,alloc,Column x1,12,ms,0.886
+tree,alloc,Column x1,12,alloc_mb,0.465
+tree,alloc,Column x1,12,ms,0.880
+tree,alloc,Column x1,12,alloc_mb,0.465
+tree,alloc,Column x1,12,ms,0.714
+tree,alloc,Column x1,12,alloc_mb,0.465
+tree,alloc,Column x1,12,ms,0.703
+tree,alloc,Column x1,12,alloc_mb,0.465
+tree,alloc,Column x1,100,ms,1.312
+tree,alloc,Column x1,100,alloc_mb,1.365
+tree,alloc,Column x1,100,ms,1.320
+tree,alloc,Column x1,100,alloc_mb,1.365
+tree,alloc,Column x1,100,ms,1.153
+tree,alloc,Column x1,100,alloc_mb,1.365
+tree,alloc,Column x1,100,ms,1.240
+tree,alloc,Column x1,100,alloc_mb,1.365
+tree,alloc,Column x1,100,ms,1.304
+tree,alloc,Column x1,100,alloc_mb,1.365
+tree,alloc,Column x1,100,ms,1.247
+tree,alloc,Column x1,100,alloc_mb,1.365
+tree,alloc,Column x1,100,ms,1.369
+tree,alloc,Column x1,100,alloc_mb,1.365
+tree,alloc,Column x1,1000,ms,11.779
+tree,alloc,Column x1,1000,alloc_mb,9.593
+tree,alloc,Column x1,1000,ms,11.920
+tree,alloc,Column x1,1000,alloc_mb,9.280
+tree,alloc,Column x1,1000,ms,11.526
+tree,alloc,Column x1,1000,alloc_mb,9.280
+tree,alloc,Column x1,1000,ms,13.096
+tree,alloc,Column x1,1000,alloc_mb,9.280
+tree,alloc,Column x1,1000,ms,13.918
+tree,alloc,Column x1,1000,alloc_mb,9.280
+tree,alloc,Column x1,1000,ms,11.826
+tree,alloc,Column x1,1000,alloc_mb,9.280
+tree,alloc,Column x1,1000,ms,11.755
+tree,alloc,Column x1,1000,alloc_mb,9.280
+tree,alloc,Candlestick x1,12,ms,1.930
+tree,alloc,Candlestick x1,12,alloc_mb,0.495
+tree,alloc,Candlestick x1,12,ms,0.907
+tree,alloc,Candlestick x1,12,alloc_mb,0.507
+tree,alloc,Candlestick x1,12,ms,0.733
+tree,alloc,Candlestick x1,12,alloc_mb,0.508
+tree,alloc,Candlestick x1,12,ms,0.691
+tree,alloc,Candlestick x1,12,alloc_mb,0.507
+tree,alloc,Candlestick x1,12,ms,0.690
+tree,alloc,Candlestick x1,12,alloc_mb,0.507
+tree,alloc,Candlestick x1,12,ms,0.725
+tree,alloc,Candlestick x1,12,alloc_mb,0.508
+tree,alloc,Candlestick x1,12,ms,0.962
+tree,alloc,Candlestick x1,12,alloc_mb,0.507
+tree,alloc,Candlestick x1,100,ms,1.674
+tree,alloc,Candlestick x1,100,alloc_mb,1.772
+tree,alloc,Candlestick x1,100,ms,1.529
+tree,alloc,Candlestick x1,100,alloc_mb,1.693
+tree,alloc,Candlestick x1,100,ms,2.523
+tree,alloc,Candlestick x1,100,alloc_mb,1.693
+tree,alloc,Candlestick x1,100,ms,1.794
+tree,alloc,Candlestick x1,100,alloc_mb,1.693
+tree,alloc,Candlestick x1,100,ms,1.527
+tree,alloc,Candlestick x1,100,alloc_mb,1.693
+tree,alloc,Candlestick x1,100,ms,1.478
+tree,alloc,Candlestick x1,100,alloc_mb,1.693
+tree,alloc,Candlestick x1,100,ms,2.028
+tree,alloc,Candlestick x1,100,alloc_mb,1.693
+tree,alloc,Candlestick x1,1000,ms,20.780
+tree,alloc,Candlestick x1,1000,alloc_mb,15.186
+tree,alloc,Candlestick x1,1000,ms,19.722
+tree,alloc,Candlestick x1,1000,alloc_mb,13.842
+tree,alloc,Candlestick x1,1000,ms,20.695
+tree,alloc,Candlestick x1,1000,alloc_mb,13.842
+tree,alloc,Candlestick x1,1000,ms,19.601
+tree,alloc,Candlestick x1,1000,alloc_mb,13.842
+tree,alloc,Candlestick x1,1000,ms,20.448
+tree,alloc,Candlestick x1,1000,alloc_mb,13.842
+tree,alloc,Candlestick x1,1000,ms,19.314
+tree,alloc,Candlestick x1,1000,alloc_mb,13.842
+tree,alloc,Candlestick x1,1000,ms,19.299
+tree,alloc,Candlestick x1,1000,alloc_mb,13.842
+tree,alloc,FullStackedArea x2,12,ms,2.351
+tree,alloc,FullStackedArea x2,12,alloc_mb,0.568
+tree,alloc,FullStackedArea x2,12,ms,0.989
+tree,alloc,FullStackedArea x2,12,alloc_mb,0.580
+tree,alloc,FullStackedArea x2,12,ms,1.000
+tree,alloc,FullStackedArea x2,12,alloc_mb,0.580
+tree,alloc,FullStackedArea x2,12,ms,0.892
+tree,alloc,FullStackedArea x2,12,alloc_mb,0.580
+tree,alloc,FullStackedArea x2,12,ms,0.912
+tree,alloc,FullStackedArea x2,12,alloc_mb,0.580
+tree,alloc,FullStackedArea x2,12,ms,0.871
+tree,alloc,FullStackedArea x2,12,alloc_mb,0.580
+tree,alloc,FullStackedArea x2,12,ms,0.988
+tree,alloc,FullStackedArea x2,12,alloc_mb,0.580
+tree,alloc,FullStackedArea x2,100,ms,17.527
+tree,alloc,FullStackedArea x2,100,alloc_mb,1.904
+tree,alloc,FullStackedArea x2,100,ms,18.215
+tree,alloc,FullStackedArea x2,100,alloc_mb,1.884
+tree,alloc,FullStackedArea x2,100,ms,17.524
+tree,alloc,FullStackedArea x2,100,alloc_mb,1.884
+tree,alloc,FullStackedArea x2,100,ms,17.578
+tree,alloc,FullStackedArea x2,100,alloc_mb,1.884
+tree,alloc,FullStackedArea x2,100,ms,18.233
+tree,alloc,FullStackedArea x2,100,alloc_mb,1.884
+tree,alloc,FullStackedArea x2,100,ms,17.599
+tree,alloc,FullStackedArea x2,100,alloc_mb,1.884
+tree,alloc,FullStackedArea x2,100,ms,17.781
+tree,alloc,FullStackedArea x2,100,alloc_mb,1.884
+tree,alloc,FullStackedArea x2,1000,ms,16383.857
+tree,alloc,FullStackedArea x2,1000,alloc_mb,16.962
+tree,alloc,FullStackedArea x2,1000,ms,17034.303
+tree,alloc,FullStackedArea x2,1000,alloc_mb,15.900
+tree,alloc,FullStackedArea x2,1000,ms,16760.768
+tree,alloc,FullStackedArea x2,1000,alloc_mb,15.900
+tree,alloc,FullStackedArea x2,1000,ms,17677.802
+tree,alloc,FullStackedArea x2,1000,alloc_mb,15.901
+tree,alloc,FullStackedArea x2,1000,ms,16308.714
+tree,alloc,FullStackedArea x2,1000,alloc_mb,15.900
+tree,alloc,FullStackedArea x2,1000,ms,17555.712
+tree,alloc,FullStackedArea x2,1000,alloc_mb,15.901
+tree,alloc,FullStackedArea x2,1000,ms,16509.075
+tree,alloc,FullStackedArea x2,1000,alloc_mb,15.900
+tree,alloc,Tree flat plain,20,ms,39.552
+tree,alloc,Tree flat plain,20,alloc_mb,0.627
+tree,alloc,Tree flat plain,20,ms,2.633
+tree,alloc,Tree flat plain,20,alloc_mb,0.394
+tree,alloc,Tree flat plain,20,ms,1.027
+tree,alloc,Tree flat plain,20,alloc_mb,0.372
+tree,alloc,Tree flat plain,20,ms,1.115
+tree,alloc,Tree flat plain,20,alloc_mb,0.372
+tree,alloc,Tree flat plain,20,ms,0.967
+tree,alloc,Tree flat plain,20,alloc_mb,0.372
+tree,alloc,Tree flat plain,20,ms,0.919
+tree,alloc,Tree flat plain,20,alloc_mb,0.372
+tree,alloc,Tree flat plain,20,ms,1.050
+tree,alloc,Tree flat plain,20,alloc_mb,0.373
+tree,alloc,Tree flat plain,400,ms,3.722
+tree,alloc,Tree flat plain,400,alloc_mb,4.530
+tree,alloc,Tree flat plain,400,ms,3.435
+tree,alloc,Tree flat plain,400,alloc_mb,4.374
+tree,alloc,Tree flat plain,400,ms,3.512
+tree,alloc,Tree flat plain,400,alloc_mb,4.374
+tree,alloc,Tree flat plain,400,ms,3.680
+tree,alloc,Tree flat plain,400,alloc_mb,4.374
+tree,alloc,Tree flat plain,400,ms,4.155
+tree,alloc,Tree flat plain,400,alloc_mb,4.374
+tree,alloc,Tree flat plain,400,ms,6.950
+tree,alloc,Tree flat plain,400,alloc_mb,4.374
+tree,alloc,Tree flat plain,400,ms,3.615
+tree,alloc,Tree flat plain,400,alloc_mb,4.374
+tree,alloc,Tree flat plain,4000,ms,74.719
+tree,alloc,Tree flat plain,4000,alloc_mb,59.447
+tree,alloc,Tree flat plain,4000,ms,70.035
+tree,alloc,Tree flat plain,4000,alloc_mb,49.259
+tree,alloc,Tree flat plain,4000,ms,69.057
+tree,alloc,Tree flat plain,4000,alloc_mb,49.258
+tree,alloc,Tree flat plain,4000,ms,61.641
+tree,alloc,Tree flat plain,4000,alloc_mb,49.259
+tree,alloc,Tree flat plain,4000,ms,59.477
+tree,alloc,Tree flat plain,4000,alloc_mb,49.259
+tree,alloc,Tree flat plain,4000,ms,69.047
+tree,alloc,Tree flat plain,4000,alloc_mb,49.258
+tree,alloc,Tree flat plain,4000,ms,69.963
+tree,alloc,Tree flat plain,4000,alloc_mb,49.259

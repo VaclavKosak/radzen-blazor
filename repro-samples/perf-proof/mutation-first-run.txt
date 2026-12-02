@@ -1,0 +1,23 @@
+chart | control: no change | failed 0 passed 15 | 
+chart | duplicates: last index wins | failed 5 passed 10 | Category_WithStringCategories_IsTheIndexInTheMergedScale,FirstIndexMap_MatchesIndexOf_ForValueTypes,Category_WithoutCategoryProperty_IsTheFirstIndexOfAnEqualItem,FirstIndexMap_MatchesIndexOf_ForListArrayAndCollection,OrdinalScale_IndexOf_MatchesDataIndexOf_AndFollowsNewData
+chart | null index lost | failed 3 passed 12 | FirstIndexMap_MatchesIndexOf_ForValueTypes,FirstIndexMap_MatchesIndexOf_ForListArrayAndCollection,OrdinalScale_IndexOf_MatchesDataIndexOf_AndFollowsNewData
+chart | dictionary used for any IList type | failed 2 passed 13 | FirstIndexMap_UsesTheListsOwnIndexOf_ForOtherLists,FirstIndexMap_UsesTheWrappedIndexOf_ForCollectionOverAnotherList
+chart | IEquatable without GetHashCode trusted | failed 1 passed 14 | FirstIndexMap_UsesIndexOf_ForIEquatableWithoutGetHashCode
+chart | Equals without GetHashCode trusted | BUILD error CS0162: Unreachable code detected | 
+chart | stale count ignored | failed 1 passed 14 | FirstIndexMap_IsFor_TracksTheListAndItsCount
+chart | ItemIndex hit not verified | failed 1 passed 14 | ItemIndex_IsLive_EvenWithoutAnyRender
+chart | ItemIndex miss not rechecked | failed 1 passed 14 | ItemIndex_IsLive_EvenWithoutAnyRender
+chart | cache kept across parameter sets | failed 0 passed 15 | 
+chart | cache kept across Reload | failed 0 passed 15 | 
+chart | merge position off by one | failed 3 passed 12 | Category_WithStringCategories_IsTheIndexInTheMergedScale,MergeCategories_MatchesInsertMerge_OnRandomCategories,MergeCategories_MatchesInsertMerge_ForDisjointAndEqualsOnlyCategories
+chart | merge trusts unreliable hashes | BUILD error CS0162: Unreachable code detected | 
+chart | merge drops tail | failed 3 passed 12 | Category_WithStringCategories_IsTheIndexInTheMergedScale,MergeCategories_MatchesInsertMerge_OnRandomCategories,MergeCategories_MatchesInsertMerge_ForDisjointAndEqualsOnlyCategories
+chart | ordinal map not rebuilt for new Data | failed 1 passed 14 | OrdinalScale_IndexOf_MatchesDataIndexOf_AndFollowsNewData
+tree | control: no change | failed 0 passed 4 | 
+tree | position hint not verified | failed 2 passed 2 | PosInSet_FollowsRemovalAndReAdd,PosInSet_FollowsRemovalOfAMiddleItem
+tree | add without membership check | BUILD error CS0162: Unreachable code detected | 
+tree | removal keeps membership | failed 0 passed 4 | 
+tree | removal does not remove | failed 3 passed 1 | PosInSet_FollowsDataChange,PosInSet_FollowsRemovalAndReAdd,PosInSet_FollowsRemovalOfAMiddleItem
+tree | focus check off by one | failed 1 passed 3 | Focus_MovesWithTheKeyboard
+
+[exited with code 0]

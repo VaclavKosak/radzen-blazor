@@ -1,0 +1,80 @@
+master,count,Line categories x1,125,equals,7875.000
+master,count,Line categories x1,125,hash,0.000
+master,count,Line categories x1,250,equals,31375.000
+master,count,Line categories x1,250,hash,0.000
+master,count,Line categories x1,500,equals,125250.000
+master,count,Line categories x1,500,hash,0.000
+master,count,Line categories x1,1000,equals,500500.000
+master,count,Line categories x1,1000,hash,0.000
+master,count,FullStackedArea categories x2,125,equals,9898876.000
+master,count,FullStackedArea categories x2,125,hash,0.000
+master,count,FullStackedArea categories x2,250,equals,78657126.000
+master,count,FullStackedArea categories x2,250,hash,0.000
+master,count,FullStackedArea categories x2,500,equals,627126751.000
+master,count,FullStackedArea categories x2,500,hash,0.000
+master,count,FullStackedArea categories x2,1000,equals,5008503501.000
+master,count,FullStackedArea categories x2,1000,hash,0.000
+master,count,StackedColumn categories x2,125,equals,2039626.000
+master,count,StackedColumn categories x2,125,hash,0.000
+master,count,StackedColumn categories x2,250,equals,15969876.000
+master,count,StackedColumn categories x2,250,hash,0.000
+master,count,StackedColumn categories x2,500,equals,126377251.000
+master,count,StackedColumn categories x2,500,hash,0.000
+master,count,StackedColumn categories x2,1000,equals,1005504501.000
+master,count,StackedColumn categories x2,1000,hash,0.000
+master,count,Line items (no CategoryProperty),125,equals,23626.000
+master,count,Line items (no CategoryProperty),125,hash,0.000
+master,count,Line items (no CategoryProperty),250,equals,94126.000
+master,count,Line items (no CategoryProperty),250,hash,0.000
+master,count,Line items (no CategoryProperty),500,equals,375751.000
+master,count,Line items (no CategoryProperty),500,hash,0.000
+master,count,Line items (no CategoryProperty),1000,equals,1501501.000
+master,count,Line items (no CategoryProperty),1000,hash,0.000
+master,count,Pie items (no CategoryProperty),125,equals,70876.000
+master,count,Pie items (no CategoryProperty),125,hash,0.000
+master,count,Pie items (no CategoryProperty),250,equals,282376.000
+master,count,Pie items (no CategoryProperty),250,hash,0.000
+master,count,Pie items (no CategoryProperty),500,equals,1127251.000
+master,count,Pie items (no CategoryProperty),500,hash,0.000
+master,count,Pie items (no CategoryProperty),1000,equals,4504501.000
+master,count,Pie items (no CategoryProperty),1000,hash,0.000
+chart,count,Line categories x1,125,equals,125.000
+chart,count,Line categories x1,125,hash,250.000
+chart,count,Line categories x1,250,equals,250.000
+chart,count,Line categories x1,250,hash,500.000
+chart,count,Line categories x1,500,equals,500.000
+chart,count,Line categories x1,500,hash,1000.000
+chart,count,Line categories x1,1000,equals,1000.000
+chart,count,Line categories x1,1000,hash,2000.000
+chart,count,FullStackedArea categories x2,125,equals,157126.000
+chart,count,FullStackedArea categories x2,125,hash,157501.000
+chart,count,FullStackedArea categories x2,250,equals,626751.000
+chart,count,FullStackedArea categories x2,250,hash,627501.000
+chart,count,FullStackedArea categories x2,500,equals,2503501.000
+chart,count,FullStackedArea categories x2,500,hash,2505001.000
+chart,count,FullStackedArea categories x2,1000,equals,10007001.000
+chart,count,FullStackedArea categories x2,1000,hash,10010001.000
+chart,count,StackedColumn categories x2,125,equals,32376.000
+chart,count,StackedColumn categories x2,125,hash,32751.000
+chart,count,StackedColumn categories x2,250,equals,127251.000
+chart,count,StackedColumn categories x2,250,hash,128001.000
+chart,count,StackedColumn categories x2,500,equals,504501.000
+chart,count,StackedColumn categories x2,500,hash,506001.000
+chart,count,StackedColumn categories x2,1000,equals,2009001.000
+chart,count,StackedColumn categories x2,1000,hash,2012001.000
+chart,count,Line items (no CategoryProperty),125,equals,752.000
+chart,count,Line items (no CategoryProperty),125,hash,626.000
+chart,count,Line items (no CategoryProperty),250,equals,1502.000
+chart,count,Line items (no CategoryProperty),250,hash,1251.000
+chart,count,Line items (no CategoryProperty),500,equals,3002.000
+chart,count,Line items (no CategoryProperty),500,hash,2501.000
+chart,count,Line items (no CategoryProperty),1000,equals,6002.000
+chart,count,Line items (no CategoryProperty),1000,hash,5001.000
+chart,count,Pie items (no CategoryProperty),125,equals,2252.000
+chart,count,Pie items (no CategoryProperty),125,hash,1376.000
+chart,count,Pie items (no CategoryProperty),250,equals,4502.000
+chart,count,Pie items (no CategoryProperty),250,hash,2751.000
+chart,count,Pie items (no CategoryProperty),500,equals,9002.000
+chart,count,Pie items (no CategoryProperty),500,hash,5501.000
+chart,count,Pie items (no CategoryProperty),1000,equals,18002.000
+chart,count,Pie items (no CategoryProperty),1000,hash,11001.000
