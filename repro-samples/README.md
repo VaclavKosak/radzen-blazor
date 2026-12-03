@@ -170,7 +170,7 @@ In `cs-CZ` the numeric filter input drops a typed `.` (`1.37` becomes `137`). Th
 
 ## 11 & 12 · Chart and Tree performance (`/perf`)
 
-Found by a reflection-driven benchmark over all 30 chart series types and 25 tree scenarios (bUnit, Release). The `/perf` page reproduces the worst cases in a browser. It measures from the click until the component has rendered and stopped changing the DOM (`wwwroot/perf.js`).
+Found by a reflection-driven benchmark over all 30 chart series types and 24 tree scenarios (bUnit, Release). The `/perf` page reproduces the worst cases in a browser. It measures from the click until the component has rendered and stopped changing the DOM (`wwwroot/perf.js`).
 
 A local Radzen.Blazor checkout can replace the NuGet package. Its theme CSS is compiled only for net11.0, so the app switches to net11.0 for a local build; pass the same switch to the NuGet build to compare like with like:
 
@@ -182,24 +182,26 @@ dotnet run -p:RadzenSource=C:\src\radzen-blazor -p:RadzenLabel=perf/chart-ordina
 
 | # | Problem | 13.4.1 | Fix | Action |
 |---|---|---|---|---|
-| 11 | Chart series find every point's category and index with `IList.IndexOf`: O(n²), O(n³) for stacked series | 8,870 ms (full stacked area, 1,000 points) · 9,710 ms (2 line series, 8,000 points) | 301 ms · 1,059 ms | Fix + tests on branch `perf/chart-ordinal-category-index` |
-| 12 | Tree items find their `aria-posinset`, focus and registration with `IndexOf` per item: O(n²) | 3,011 ms (16,000 items) | 2,303 ms | Fix + tests on branch `perf/tree-linear-render` |
+| 11 | Chart series find every point's category and index with `IList.IndexOf`: O(n²), O(n³) for stacked series | 7,045 ms (full stacked area, 1,000 points) · 3,544 ms (2 line series, 16,000 points) | 235 ms · 2,235 ms | Fix + tests on branch `perf/chart-ordinal-category-index` |
+| 12 | Tree items find their `aria-posinset`, focus and registration with `IndexOf` per item: O(n²) | 2,702 ms (16,000 items) | 1,592 ms | Fix + tests on branch `perf/tree-linear-render` |
 
 ### 11 · Chart
 
-![Chart before and after](videos/radzen-chart-category-index-perf.gif)
+![Stacked chart side by side](videos/radzen-chart-stacked-side-by-side.gif)
 
-[MP4](videos/radzen-chart-category-index-perf.mp4)
+![Line chart side by side](videos/radzen-chart-line-side-by-side.gif)
 
-Steps on `/perf`: in section 2 keep **1 000 points** and click **Render chart**; in section 1 keep **8 000 points** and click **Render chart**.
+[Stacked MP4](videos/radzen-chart-stacked-side-by-side.mp4) · [Line MP4](videos/radzen-chart-line-side-by-side.mp4) · measurements in [perf-proof](perf-proof)
 
-The browser time includes building the SVG. Server render only (bUnit, 2,000 points): full stacked area 10.4 s → 0.27 s, full stacked column with data labels 41.8 s → 0.77 s, stacked line with data labels 15.5 s → 0.25 s; two line series with 64,000 string categories 98 s → 1.2 s.
+Steps on `/perf`: in section 2 keep **1 000 points** and click **Render chart**; reload, and in section 1 choose **16 000 points** and click **Render chart** (a stacked chart left on the page is calculated again on every render).
+
+The browser time includes building the SVG. Server render only (bUnit, 2,000 points, two series): full stacked area 53.5 s → 0.83 s, stacked line 17.6 s → 0.32 s, stacked bar 11.5 s → 0.32 s, stacked column 10.9 s → 0.27 s.
 
 ### 12 · Tree
 
-![Tree before and after](videos/radzen-tree-linear-render-perf.gif)
+![Tree side by side](videos/radzen-tree-side-by-side.gif)
 
-[MP4](videos/radzen-tree-linear-render-perf.mp4)
+[MP4](videos/radzen-tree-side-by-side.mp4)
 
 Steps on `/perf`: in section 3 choose **16 000 items** and click **Render tree**.
 

@@ -33,6 +33,7 @@ public static class Snapshot
             text = Regex.Replace(text, @"\s(blazor:\w+|_bl_\w+)=""[^""]*""", "");
             text = Regex.Replace(text, @"treeitem-\d+", "treeitem-X");
             text = Regex.Replace(text, @"(for|name)=""-?\d+""", "$1=\"X\"");
+            text = Regex.Replace(text, @"\bid=""-?\d+""", "id=\"N\"");
             // Random component ids (and everything derived from them) become ID0, ID1, ... in order of appearance.
             var ids = Regex.Matches(text, @"\bid=""([\w-]{6,})""").Select(m => m.Groups[1].Value).Distinct()
                 .OrderByDescending(v => v.Length).ToList();
