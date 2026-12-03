@@ -45,7 +45,22 @@ public static class Proof
             }
         }
 
-        if (what == "alloc")
+        if (what == "steady")
+        {
+            // Small charts in a settled process: warmed up until tier-1 code is in place, no large charts, no forced GC.
+            foreach (var (nm, t, cat, k) in new[] { ("Column x1", typeof(RadzenColumnSeries<CRow>), "Name", 1), ("Candlestick x1", typeof(RadzenCandlestickSeries<CRow>), "Name", 1), ("Line by date x1", typeof(RadzenLineSeries<CRow>), "Date", 1), ("Pie x1", typeof(RadzenPieSeries<CRow>), "Name", 1), ("StackedColumn x2", typeof(RadzenStackedColumnSeries<CRow>), "Name", 2) })
+            {
+                if (Environment.GetEnvironmentVariable("PROOF_FILTER") is { } q && q != nm) continue;
+                foreach (var n in new[] { 5, 12, 50, 100 })
+                {
+                    var d = ChartSweep.Data(n); var f = Series(t, d, cat, k, false);
+                    void Go() { using var c = Ctx(); c.Render<RadzenChart>(p => p.AddChildContent(f)); }
+                    for (var w2 = 0; w2 < 4; w2++) { for (var i = 0; i < 250; i++) Go(); Thread.Sleep(400); }
+                    for (var i = 0; i < 400; i++) { var sw = Stopwatch.StartNew(); Go(); Rec("steady", nm, n, "ms", sw.Elapsed.TotalMilliseconds); }
+                }
+            }
+        }
+        else if (what == "alloc")
         {
             foreach (var (nm, t, cat) in new[] { ("Line by date x1", typeof(RadzenLineSeries<CRow>), "Date"), ("Line x1", typeof(RadzenLineSeries<CRow>), "Name"), ("Column x1", typeof(RadzenColumnSeries<CRow>), "Name"), ("Candlestick x1", typeof(RadzenCandlestickSeries<CRow>), "Name"), ("FullStackedArea x2", typeof(RadzenFullStackedAreaSeries<CRow>), "Name") })
             { var k = nm.EndsWith("x2") ? 2 : 1; { var d0 = ChartSweep.Data(12); for (var i = 0; i < 5; i++) { using var c = Ctx(); c.Render<RadzenChart>(p => p.AddChildContent(Series(t, d0, cat, k, false))); } }
@@ -68,14 +83,15 @@ public static class Proof
                 ("Line by date x1", typeof(RadzenLineSeries<CRow>), "Date", 1, false, new[]{2000,8000,16000}),
                 ("Line few categories x1", typeof(RadzenLineSeries<CRow>), "Group", 1, false, new[]{2000,8000}),
             };
-            foreach (var s in all) { var d = ChartSweep.Data(50); for (var i = 0; i < 30; i++) { using var c = Ctx(); c.Render<RadzenChart>(p => p.AddChildContent(Series(s.T, d, s.Cat, s.Count, s.Labels))); } }
+            if (Environment.GetEnvironmentVariable("PROOF_FILTER") is { } pf) all = all.Where(a => pf.Split(';').Any(a.Name.StartsWith)).ToArray();
+            foreach (var s in all) { var d = ChartSweep.Data(50); for (var i = 0; i < int.Parse(Environment.GetEnvironmentVariable("PROOF_WARM") ?? "30"); i++) { using var c = Ctx(); c.Render<RadzenChart>(p => p.AddChildContent(Series(s.T, d, s.Cat, s.Count, s.Labels))); } }
             foreach (var s in all)
             {
                 foreach (var n in s.Sizes) { var d = ChartSweep.Data(n); Measure("large", s.Name, n, n >= 1000 ? 3 : 5, c => c.Render<RadzenChart>(p => p.AddChildContent(Series(s.T, d, s.Cat, s.Count, s.Labels)))); }
                 // Regression guard: ordinary charts must not become slower.
                 foreach (var n in new[] { 5, 12, 50, 100 }) { var d = ChartSweep.Data(n); Measure("small", s.Name, n, 25, c => c.Render<RadzenChart>(p => p.AddChildContent(Series(s.T, d, s.Cat, s.Count, s.Labels)))); }
             }
-            foreach (var n in new[] { 250, 500, 1000 })
+            foreach (var n in Environment.GetEnvironmentVariable("PROOF_FILTER") != null ? new int[0] : new[] { 250, 500, 1000 })
             {
                 var d = ChartSweep.Data(n); var f = Series(typeof(RadzenFullStackedAreaSeries<CRow>), d, "Name", 2, false);
                 Measure("rerender", "FullStackedArea x2 parent re-render", n, 3, null, c => { var ch = c.Render<RadzenChart>(p => p.AddChildContent(f)); return () => ch.Render(p => p.AddChildContent(f)); });
