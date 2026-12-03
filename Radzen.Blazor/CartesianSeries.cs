@@ -184,7 +184,7 @@ namespace Radzen.Blazor
 
                 var ordinalCategory = PropertyAccess.Getter<TItem, object>(CategoryProperty);
 
-                return (item) => ordinal.Data?.IndexOf(ordinalCategory(item)) ?? -1;
+                return (item) => ordinal.IndexOf(ordinalCategory(item));
             }
 
             return (item) => Items.IndexOf(item);

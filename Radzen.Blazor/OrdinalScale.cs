@@ -8,6 +8,37 @@ namespace Radzen.Blazor
     {
         public IList<object>? Data { get; set; }
 
+        Dictionary<string, int>? indexes;
+        IList<object>? indexedData;
+
+        /// <summary>
+        /// Same result as <c>Data.IndexOf(category)</c>. Every point of a series asks for its category, and the stacked
+        /// series ask again for every other point, so string categories are looked up in a dictionary.
+        /// </summary>
+        internal int IndexOf(object category)
+        {
+            if (Data == null || category is not string text)
+            {
+                return Data?.IndexOf(category) ?? -1;
+            }
+
+            if (indexes == null || indexedData != Data)
+            {
+                indexes = new Dictionary<string, int>(Data.Count);
+                indexedData = Data;
+
+                for (var i = 0; i < Data.Count; i++)
+                {
+                    if (Data[i] is string value)
+                    {
+                        indexes.TryAdd(value, i);
+                    }
+                }
+            }
+
+            return indexes.TryGetValue(text, out var index) ? index : -1;
+        }
+
         /// <summary>
         /// Controls the space reserved at each end of the axis. <see cref="TickPlacement.Between" />
         /// (the default) centers each category in its band, reserving half a band at each end;
