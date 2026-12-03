@@ -45,7 +45,20 @@ public static class Proof
             }
         }
 
-        if (what == "steady")
+        if (what == "real")
+        {
+            foreach (var (nm, t) in new[] { ("StackedColumn", typeof(RadzenStackedColumnSeries<CRow>)), ("FullStackedArea", typeof(RadzenFullStackedAreaSeries<CRow>)), ("Column", typeof(RadzenColumnSeries<CRow>)), ("Line", typeof(RadzenLineSeries<CRow>)) })
+            foreach (var k in new[] { 1, 4 })
+            foreach (var n in new[] { 12, 31, 100, 365, 1000 })
+            {
+                if (n == 1000 && nm == "FullStackedArea" && k == 4) continue;
+                var d = ChartSweep.Data(n); var f = Series(t, d, "Name", k, false); var it = n >= 365 ? 5 : 60;
+                void Go() { using var c = Ctx(); c.Render<RadzenChart>(p => p.AddChildContent(f)); }
+                for (var w2 = 0; w2 < 2; w2++) { for (var i = 0; i < it; i++) Go(); Thread.Sleep(300); }
+                for (var i = 0; i < it; i++) { var sw = Stopwatch.StartNew(); Go(); Rec("real", nm + " x" + k, n, "ms", sw.Elapsed.TotalMilliseconds); }
+            }
+        }
+        else if (what == "steady")
         {
             // Small charts in a settled process: warmed up until tier-1 code is in place, no large charts, no forced GC.
             foreach (var (nm, t, cat, k) in new[] { ("Column x1", typeof(RadzenColumnSeries<CRow>), "Name", 1), ("Candlestick x1", typeof(RadzenCandlestickSeries<CRow>), "Name", 1), ("Line by date x1", typeof(RadzenLineSeries<CRow>), "Date", 1), ("Pie x1", typeof(RadzenPieSeries<CRow>), "Name", 1), ("StackedColumn x2", typeof(RadzenStackedColumnSeries<CRow>), "Name", 2) })
